@@ -1,2 +1,283 @@
-1 التطبيق بيوصل بين البائع والمشتري 
-التطبيق غير مسؤول عن جودة المنتجات
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Terms of Service – Pi Corner / شروط الاستخدام – باي كورنر</title>
+<style>
+:root{
+  --bg:#f6f4fa; --paper:#ffffff; --ink:#211a33; --muted:#5f5877;
+  --line:#e2dded; --accent:#5a2d8f; --gold:#b98a2b; --soft:#efe9f8;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14101f; --paper:#1b1629; --ink:#ece8f6; --muted:#a79fbe;
+    --line:#2f2745; --accent:#b79af0; --gold:#e0b657; --soft:#251d38;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",system-ui,-apple-system,Arial,sans-serif;
+  font-size:17px; line-height:1.75;
+}
+html[lang="ar"] body{line-height:1.95}
+[data-l]{display:none}
+html[lang="en"] [data-l="en"]{display:block}
+html[lang="ar"] [data-l="ar"]{display:block}
+html[lang="en"] span[data-l="en"], html[lang="ar"] span[data-l="ar"]{display:inline}
+
+.bar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 20px; border-bottom:1px solid var(--line); background:var(--paper);
+  position:sticky; top:0; z-index:5;
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+.mark{
+  width:26px; height:26px; border-radius:8px; background:var(--accent); position:relative; flex:none;
+}
+.mark::after{
+  content:""; position:absolute; inset-inline-end:5px; inset-block-end:5px;
+  width:8px; height:8px; border-radius:50%; background:var(--gold);
+}
+.lang{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.lang button{
+  font:inherit; font-size:14px; padding:6px 14px; border:0; background:transparent;
+  color:var(--muted); cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--accent); color:#fff}
+@media (prefers-color-scheme:dark){ .lang button[aria-pressed="true"]{color:#14101f} }
+.lang button:focus-visible, a:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+main{max-width:46rem; margin:0 auto; padding:40px 22px 80px}
+h1{font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.2; margin:0 0 8px}
+.meta{color:var(--muted); font-size:15px; margin:0 0 28px}
+.short{
+  background:var(--soft); border-inline-start:4px solid var(--gold);
+  padding:16px 20px; border-radius:6px; margin:0 0 36px;
+}
+.short p{margin:0 0 6px; font-weight:700}
+.short ul{margin:0; padding-inline-start:20px}
+.short li{margin:4px 0}
+main{counter-reset:sec}
+h2{
+  font-size:1.2rem; line-height:1.4; margin:38px 0 10px; color:var(--accent);
+  counter-increment:sec;
+}
+h2::before{content:counter(sec) ". "; color:var(--gold)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px; padding-inline-start:22px}
+li{margin:6px 0}
+a{color:var(--accent); text-underline-offset:3px}
+.warn{
+  border:1px solid var(--accent); border-radius:6px; padding:12px 16px; margin:0 0 14px;
+}
+footer{
+  max-width:46rem; margin:0 auto; padding:0 22px 40px; color:var(--muted); font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span>Pi Corner</span></div>
+  <div class="lang" role="group" aria-label="Language / اللغة">
+    <button type="button" id="btn-ar" aria-pressed="false">العربية</button>
+    <button type="button" id="btn-en" aria-pressed="true">English</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ENGLISH ============ -->
+<div data-l="en">
+  <h1>Terms of Service</h1>
+  <p class="meta">Last updated: December 14, 2026</p>
+
+  <div class="short">
+    <p>The short version</p>
+    <ul>
+      <li>Pi Corner connects buyers with sellers and service providers. We are not a party to their deals.</li>
+      <li>You are responsible for what you post, what you buy, and for meeting safely.</li>
+      <li>Pi payments on the blockchain cannot be reversed. Check before you approve.</li>
+    </ul>
+  </div>
+
+  <h2>Acceptance of these terms</h2>
+  <p>These Terms govern your use of Pi Corner ("Pi Corner", "we", "us"), a web app that runs in the Pi Browser. By signing in or using the app you agree to them, together with our <a href="privacy.html">Privacy Policy</a>. If you do not agree, do not use the app. Pi Corner is independent and is not owned, operated, or endorsed by Pi Network or the Pi Core Team. Your use of Pi Network itself is governed by Pi Network's own terms.</p>
+
+  <h2>Who can use Pi Corner</h2>
+  <p>You must be at least 18 years old, have a valid Pi account, use the Pi Browser, and be legally able to enter into agreements where you live. You must follow all laws that apply to you and the rules of Pi Network.</p>
+
+  <h2>What Pi Corner is, and is not</h2>
+  <p>Pi Corner is an online venue where users can list and discover household goods and home services near them, and pay for them in Pi. We do not own, sell, inspect, or deliver items, and we do not perform or supervise services. Any agreement for a purchase or a service is strictly between the buyer and the seller or provider. We do not guarantee the quality, safety, legality, or accuracy of any listing, the identity or qualifications of any user, or that a deal will be completed.</p>
+
+  <h2>Your account</h2>
+  <p>You are responsible for all activity under your Pi account and for keeping your device and Pi credentials secure. Never share your Pi passphrase or private keys with anyone, including anyone claiming to represent Pi Corner. Tell us promptly if you suspect misuse.</p>
+
+  <h2>Listings and profiles</h2>
+  <p>When you post, you promise that:</p>
+  <ul>
+    <li>the information, photos, and prices are accurate and not misleading;</li>
+    <li>you have the legal right to sell the item or offer the service, and to use the photos and text you upload;</li>
+    <li>your listing follows the law and these Terms.</li>
+  </ul>
+  <p>The following are not allowed: illegal, stolen, counterfeit, or dangerous goods; weapons, drugs, and regulated items; adult or sexually explicit content; hate, harassment, threats, or discrimination; scams, fake listings, or fake reviews; other people's personal data; and anything that breaks Pi Network's policies.</p>
+
+  <h2>Service providers</h2>
+  <p>If you offer services (such as electrical, plumbing, carpentry, or cleaning work), you alone are responsible for holding any licenses, permits, and insurance the law requires, for the quality and safety of your work, and for your taxes. Providers are independent and are not employees, agents, or partners of Pi Corner.</p>
+
+  <h2>Payments in Pi</h2>
+  <ul>
+    <li>Prices and payments on Pi Corner are in Pi only.</li>
+    <li>Pi transactions are recorded on a blockchain and generally cannot be reversed. Review the amount and recipient before you approve any payment.</li>
+    <li>The value of Pi can change, and Pi Corner is not responsible for changes in value.</li>
+    <li>Refunds, returns, and disputes are for the buyer and seller to settle between themselves. We may, but are not required to, help or take action on reports.</li>
+    <li>On Testnet, apps use Test-Pi, which has no real value and may be reset at any time. Features and data on Testnet are for testing only.</li>
+    <li>You are responsible for any taxes that apply to your transactions.</li>
+  </ul>
+
+  <h2>Meeting and staying safe</h2>
+  <p>Use common sense. Meet in public places when possible, inspect items before you pay, confirm the details of a service before work begins, and be careful with strangers. Do not pay for something you have not been able to verify. You deal with other users at your own risk.</p>
+
+  <h2>Your content and our license to it</h2>
+  <p>You keep ownership of what you post. You give Pi Corner a worldwide, non-exclusive, royalty-free license to host, display, and distribute your content inside the app so we can operate the service. This license ends when you delete the content, except for copies that must be kept for legal reasons or that others have already seen or saved.</p>
+
+  <h2>Moderation and enforcement</h2>
+  <p>We may review reports, remove or edit listings, limit features, or suspend or end access for anyone who breaks these Terms, harms other users, or creates risk for the service, with or without notice. We are not obliged to monitor all content.</p>
+
+  <h2>Intellectual property</h2>
+  <p>The Pi Corner name, design, and code belong to us or our licensors. You may not copy, scrape, reverse engineer, or resell the app or its data, or use it in a way that disrupts it. "Pi" and related marks belong to their respective owners.</p>
+
+  <h2>No warranties</h2>
+  <p>Pi Corner is provided "as is" and "as available". To the fullest extent allowed by law, we make no promises that the app will be uninterrupted, error-free, or secure, or that data will never be lost, and we disclaim all implied warranties.</p>
+
+  <h2>Limitation of liability</h2>
+  <p>To the fullest extent allowed by law, Pi Corner and the people behind it are not liable for indirect, incidental, special, or consequential losses, for loss of profits, data, or Pi, or for anything arising from deals between users, from the conduct of other users, or from third-party services such as Pi Network. Nothing in these Terms limits liability that cannot be limited by law.</p>
+
+  <h2>Indemnity</h2>
+  <p>You agree to defend and compensate us against claims, losses, and costs that arise from your content, your deals with other users, or your breach of these Terms or the law.</p>
+
+  <h2>Termination</h2>
+  <p>You can stop using Pi Corner at any time. We may suspend or end the service or your access at any time. Sections that by their nature should continue (such as ownership, disclaimers, liability, and indemnity) will continue after termination.</p>
+
+  <h2>Governing law and disputes</h2>
+  <p>These Terms are governed by the laws applicable in the country where the operator of Pi Corner is based, without regard to conflict-of-law rules. Please contact us first to try to resolve any dispute informally. Mandatory consumer rights that you have under the law where you live are not affected.</p>
+
+  <h2>Changes to these terms</h2>
+  <p>We may update these Terms. The date at the top shows the latest version. If a change is significant, we will notify you in the app. Continuing to use Pi Corner after an update means you accept the new Terms.</p>
+
+  <h2>Contact us</h2>
+  <p>Questions about these Terms: <a href="mailto:REPLACE_WITH_YOUR_EMAIL">REPLACE_WITH_YOUR_EMAIL</a></p>
+</div>
+
+<!-- ============ ARABIC ============ -->
+<div data-l="ar">
+  <h1>شروط الاستخدام</h1>
+  <p class="meta">آخر تحديث: 14 ديسمبر 2026</p>
+
+  <div class="short">
+    <p>باختصار</p>
+    <ul>
+      <li>باي كورنر يربط المشترين بالبائعين ومقدمي الخدمات، ولسنا طرفًا في اتفاقاتهم.</li>
+      <li>أنت مسؤول عما تنشره وما تشتريه وعن سلامتك عند اللقاء.</li>
+      <li>مدفوعات Pi على البلوكتشين لا يمكن التراجع عنها، فتحقق قبل الموافقة.</li>
+    </ul>
+  </div>
+
+  <h2>قبول الشروط</h2>
+  <p>تنظّم هذه الشروط استخدامك لباي كورنر (Pi Corner، ويُشار إليه بـ «نحن»)، وهو تطبيق ويب يعمل داخل متصفح Pi. بتسجيل الدخول أو استخدام التطبيق فإنك توافق عليها وعلى <a href="privacy.html">سياسة الخصوصية</a>. إذا لم توافق فلا تستخدم التطبيق. باي كورنر مستقل وغير مملوك لشبكة Pi أو لفريقها الأساسي ولا تديره أو تزكيه، واستخدامك لشبكة Pi نفسها يخضع لشروطها الخاصة.</p>
+
+  <h2>من يحق له الاستخدام</h2>
+  <p>يجب أن يكون عمرك 18 عامًا على الأقل، ولديك حساب Pi صالح، وأن تستخدم متصفح Pi، وأن تكون لديك الأهلية القانونية للتعاقد في بلدك. ويجب عليك الالتزام بجميع القوانين السارية عليك وبقواعد شبكة Pi.</p>
+
+  <h2>ما هو باي كورنر وما ليس هو</h2>
+  <p>باي كورنر منصة إلكترونية تتيح للمستخدمين عرض السلع المنزلية والخدمات المنزلية القريبة منهم واكتشافها والدفع مقابلها بعملة Pi. نحن لا نملك السلع ولا نبيعها ولا نفحصها ولا نوصلها، ولا ننفذ الخدمات ولا نشرف عليها. أي اتفاق على شراء أو خدمة يكون بين المشتري والبائع أو مقدم الخدمة وحدهما. ولا نضمن جودة أو سلامة أو قانونية أو دقة أي إعلان، ولا هوية أو مؤهلات أي مستخدم، ولا إتمام أي صفقة.</p>
+
+  <h2>حسابك</h2>
+  <p>أنت مسؤول عن كل نشاط يتم عبر حسابك في Pi وعن حماية جهازك وبيانات دخولك. لا تشارك عبارة الاسترداد أو مفاتيحك الخاصة مع أحد، بمن في ذلك من يدّعي تمثيل باي كورنر. أبلغنا فورًا إذا اشتبهت في إساءة استخدام حسابك.</p>
+
+  <h2>الإعلانات والملفات التعريفية</h2>
+  <p>عند النشر فإنك تتعهد بأن:</p>
+  <ul>
+    <li>المعلومات والصور والأسعار صحيحة وغير مضللة؛</li>
+    <li>لديك الحق القانوني في بيع السلعة أو تقديم الخدمة وفي استخدام الصور والنصوص التي ترفعها؛</li>
+    <li>إعلانك يلتزم بالقانون وبهذه الشروط.</li>
+  </ul>
+  <p>يُمنع: السلع غير القانونية أو المسروقة أو المقلدة أو الخطرة؛ الأسلحة والمخدرات والمواد المنظّمة؛ المحتوى الإباحي أو الجنسي؛ الكراهية والتحرش والتهديد والتمييز؛ الاحتيال والإعلانات الوهمية والتقييمات المزيفة؛ نشر بيانات شخصية للآخرين؛ وكل ما يخالف سياسات شبكة Pi.</p>
+
+  <h2>مقدمو الخدمات</h2>
+  <p>إذا قدّمت خدمات (مثل الكهرباء أو السباكة أو النجارة أو التنظيف) فأنت وحدك المسؤول عن حيازة التراخيص والتصاريح والتأمين التي يشترطها القانون، وعن جودة عملك وسلامته، وعن ضرائبك. مقدمو الخدمات مستقلون وليسوا موظفين أو وكلاء أو شركاء لباي كورنر.</p>
+
+  <h2>الدفع بعملة Pi</h2>
+  <ul>
+    <li>الأسعار والمدفوعات في باي كورنر بعملة Pi فقط.</li>
+    <li>تُسجَّل معاملات Pi على البلوكتشين ولا يمكن التراجع عنها في العادة. راجع المبلغ والمستلم قبل الموافقة على أي دفعة.</li>
+    <li>قد تتغير قيمة Pi، ولا يتحمل باي كورنر مسؤولية تغيّر القيمة.</li>
+    <li>الاسترجاع والإرجاع والنزاعات يتم حلها بين المشتري والبائع. وقد نساعد أو نتخذ إجراءً بشأن البلاغات دون أن نكون ملزمين بذلك.</li>
+    <li>في بيئة Testnet تُستخدم عملة Test-Pi وهي بلا قيمة حقيقية وقد تُعاد تهيئتها في أي وقت، والميزات والبيانات فيها للتجربة فقط.</li>
+    <li>أنت مسؤول عن أي ضرائب تنطبق على معاملاتك.</li>
+  </ul>
+
+  <h2>اللقاء والسلامة</h2>
+  <p>تصرّف بحذر. التقِ في أماكن عامة قدر الإمكان، وافحص السلعة قبل الدفع، وتأكد من تفاصيل الخدمة قبل بدء العمل، وكن حذرًا مع الغرباء. لا تدفع مقابل شيء لم تتمكن من التحقق منه. تتعامل مع المستخدمين الآخرين على مسؤوليتك الخاصة.</p>
+
+  <h2>محتواك وترخيصنا لاستخدامه</h2>
+  <p>تحتفظ بملكية ما تنشره. وتمنح باي كورنر ترخيصًا عالميًا غير حصري وبلا مقابل لاستضافة محتواك وعرضه وتوزيعه داخل التطبيق لنتمكن من تشغيل الخدمة. ينتهي هذا الترخيص عند حذفك للمحتوى، باستثناء النسخ التي يجب الاحتفاظ بها لأسباب قانونية أو التي شاهدها الآخرون أو حفظوها بالفعل.</p>
+
+  <h2>الإشراف والإنفاذ</h2>
+  <p>يجوز لنا مراجعة البلاغات وحذف الإعلانات أو تعديلها وتقييد بعض الميزات وإيقاف أو إنهاء وصول أي شخص يخالف هذه الشروط أو يضر بالمستخدمين أو يشكّل خطرًا على الخدمة، بإشعار أو دون إشعار. ولسنا ملزمين بمراقبة كل المحتوى.</p>
+
+  <h2>الملكية الفكرية</h2>
+  <p>اسم باي كورنر وتصميمه وشيفرته ملك لنا أو لمرخّصينا. لا يجوز لك نسخ التطبيق أو بياناته أو سحبها آليًا أو هندستها عكسيًا أو إعادة بيعها، ولا استخدامه بطريقة تعطّله. وعلامة «Pi» والعلامات المرتبطة بها ملك لأصحابها.</p>
+
+  <h2>عدم تقديم ضمانات</h2>
+  <p>يُقدَّم باي كورنر «كما هو» و«حسب التوفر». وبأقصى قدر يسمح به القانون، لا نعد بأن يعمل التطبيق دون انقطاع أو أخطاء أو أنه آمن تمامًا أو أن البيانات لن تُفقد، ونخلي مسؤوليتنا من جميع الضمانات الضمنية.</p>
+
+  <h2>حدود المسؤولية</h2>
+  <p>بأقصى قدر يسمح به القانون، لا يتحمل باي كورنر ولا القائمون عليه المسؤولية عن الخسائر غير المباشرة أو العرضية أو الخاصة أو التبعية، ولا عن خسارة الأرباح أو البيانات أو عملة Pi، ولا عن أي أمر ينشأ عن الصفقات بين المستخدمين أو تصرفات المستخدمين الآخرين أو خدمات أطراف ثالثة مثل شبكة Pi. ولا يحدّ أي بند هنا من مسؤولية لا يجوز تقييدها قانونًا.</p>
+
+  <h2>التعويض</h2>
+  <p>توافق على الدفاع عنا وتعويضنا عن أي مطالبات أو خسائر أو تكاليف تنشأ عن محتواك أو صفقاتك مع المستخدمين الآخرين أو مخالفتك لهذه الشروط أو للقانون.</p>
+
+  <h2>إنهاء الاستخدام</h2>
+  <p>يمكنك التوقف عن استخدام باي كورنر في أي وقت. ويجوز لنا إيقاف الخدمة أو وصولك إليها أو إنهاؤهما في أي وقت. وتبقى سارية بعد الإنهاء البنود التي تقتضي طبيعتها استمرارها، مثل الملكية وإخلاء الضمانات والمسؤولية والتعويض.</p>
+
+  <h2>القانون الواجب التطبيق والنزاعات</h2>
+  <p>تخضع هذه الشروط للقوانين المعمول بها في الدولة التي يقيم فيها مشغّل باي كورنر، دون اعتبار لقواعد تنازع القوانين. نرجو التواصل معنا أولًا لمحاولة حل أي نزاع ودّيًا. ولا يتأثر ما تمنحك إياه قوانين بلدك من حقوق إلزامية للمستهلك.</p>
+
+  <h2>تعديل الشروط</h2>
+  <p>قد نحدّث هذه الشروط، ويبيّن التاريخ في أعلاها آخر نسخة. وإذا كان التعديل جوهريًا فسنخطرك داخل التطبيق. استمرارك في استخدام باي كورنر بعد التحديث يعني قبولك للشروط الجديدة.</p>
+
+  <h2>تواصل معنا</h2>
+  <p>للاستفسار عن هذه الشروط: <a href="mailto:REPLACE_WITH_YOUR_EMAIL">REPLACE_WITH_YOUR_EMAIL</a></p>
+</div>
+
+</main>
+
+<footer>
+  <span data-l="en">See also: <a href="privacy.html">Privacy Policy</a></span>
+  <span data-l="ar">انظر أيضًا: <a href="privacy.html">سياسة الخصوصية</a></span>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var btnAr=document.getElementById('btn-ar');
+  var btnEn=document.getElementById('btn-en');
+  function setLang(l){
+    html.lang=l;
+    html.dir=(l==='ar')?'rtl':'ltr';
+    btnAr.setAttribute('aria-pressed', l==='ar');
+    btnEn.setAttribute('aria-pressed', l==='en');
+  }
+  btnAr.addEventListener('click',function(){setLang('ar')});
+  btnEn.addEventListener('click',function(){setLang('en')});
+  var pref=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';
+  setLang(pref);
+})();
+</script>
+</body>
+</html>
