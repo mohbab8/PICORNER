@@ -1,1 +1,272 @@
-this app not collect personal data beyond what is needed for pi sign in
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy Policy – Pi Corner / سياسة الخصوصية – باي كورنر</title>
+<style>
+:root{
+  --bg:#f6f4fa; --paper:#ffffff; --ink:#211a33; --muted:#5f5877;
+  --line:#e2dded; --accent:#5a2d8f; --gold:#b98a2b; --soft:#efe9f8;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#14101f; --paper:#1b1629; --ink:#ece8f6; --muted:#a79fbe;
+    --line:#2f2745; --accent:#b79af0; --gold:#e0b657; --soft:#251d38;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Sans Arabic","Noto Sans",system-ui,-apple-system,Arial,sans-serif;
+  font-size:17px; line-height:1.75;
+}
+html[lang="ar"] body{line-height:1.95}
+[data-l]{display:none}
+html[lang="en"] [data-l="en"]{display:block}
+html[lang="ar"] [data-l="ar"]{display:block}
+html[lang="en"] span[data-l="en"], html[lang="ar"] span[data-l="ar"]{display:inline}
+
+.bar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 20px; border-bottom:1px solid var(--line); background:var(--paper);
+  position:sticky; top:0; z-index:5;
+}
+.brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px}
+.mark{
+  width:26px; height:26px; border-radius:8px; background:var(--accent); position:relative; flex:none;
+}
+.mark::after{
+  content:""; position:absolute; inset-inline-end:5px; inset-block-end:5px;
+  width:8px; height:8px; border-radius:50%; background:var(--gold);
+}
+.lang{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden}
+.lang button{
+  font:inherit; font-size:14px; padding:6px 14px; border:0; background:transparent;
+  color:var(--muted); cursor:pointer;
+}
+.lang button[aria-pressed="true"]{background:var(--accent); color:#fff}
+html[data-theme] .lang button[aria-pressed="true"]{color:#fff}
+@media (prefers-color-scheme:dark){ .lang button[aria-pressed="true"]{color:#14101f} }
+.lang button:focus-visible, a:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+main{max-width:46rem; margin:0 auto; padding:40px 22px 80px}
+h1{font-size:clamp(1.9rem,5vw,2.6rem); line-height:1.2; margin:0 0 8px}
+.meta{color:var(--muted); font-size:15px; margin:0 0 28px}
+.short{
+  background:var(--soft); border-inline-start:4px solid var(--gold);
+  padding:16px 20px; border-radius:6px; margin:0 0 36px;
+}
+.short p{margin:0 0 6px; font-weight:700}
+.short ul{margin:0; padding-inline-start:20px}
+.short li{margin:4px 0}
+main{counter-reset:sec}
+h2{
+  font-size:1.2rem; line-height:1.4; margin:38px 0 10px; color:var(--accent);
+  counter-increment:sec;
+}
+h2::before{content:counter(sec) ". "; color:var(--gold)}
+p{margin:0 0 14px}
+ul{margin:0 0 14px; padding-inline-start:22px}
+li{margin:6px 0}
+a{color:var(--accent); text-underline-offset:3px}
+.warn{
+  border:1px solid var(--accent); border-radius:6px; padding:12px 16px; margin:0 0 14px;
+}
+footer{
+  max-width:46rem; margin:0 auto; padding:0 22px 40px; color:var(--muted); font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="brand"><span class="mark" aria-hidden="true"></span><span>Pi Corner</span></div>
+  <div class="lang" role="group" aria-label="Language / اللغة">
+    <button type="button" id="btn-ar" aria-pressed="false">العربية</button>
+    <button type="button" id="btn-en" aria-pressed="true">English</button>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ ENGLISH ============ -->
+<div data-l="en">
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated: December 14, 2026</p>
+
+  <div class="short">
+    <p>The short version</p>
+    <ul>
+      <li>We collect only what a local marketplace needs: your Pi account details, your location, and what you choose to post.</li>
+      <li>We never ask for your Pi passphrase or private keys.</li>
+      <li>We do not sell your personal data.</li>
+    </ul>
+  </div>
+
+  <h2>Who we are and what this policy covers</h2>
+  <p>Pi Corner ("Pi Corner", "we", "us") is an independent web app that runs inside the Pi Browser. It lets people list, find, and pay in Pi for household goods and home services near them. Pi Corner is not owned, operated, or endorsed by Pi Network or the Pi Core Team. This policy explains what data we collect, why, who sees it, and the choices you have. By using Pi Corner you agree to this policy.</p>
+
+  <h2>Data we collect</h2>
+  <ul>
+    <li><strong>Pi account data:</strong> your Pi username and user ID (UID) provided by Pi Network when you sign in with your permission, and your public wallet address when needed to complete a payment.</li>
+    <li><strong>Location data:</strong> your approximate or precise location, used to show listings and service providers near you, only after you allow it in your browser.</li>
+    <li><strong>Content you post:</strong> listing titles, descriptions, photos, prices in Pi, categories, areas, and service-provider profile details such as name, trade, experience, and service area.</li>
+    <li><strong>Contact details you choose to share</strong> inside a listing or profile.</li>
+    <li><strong>Payment records:</strong> the Pi payment identifier, amount, status, and time. We do not collect bank or card details.</li>
+    <li><strong>Technical data:</strong> device and browser type, IP address, language, and basic usage and error logs.</li>
+  </ul>
+
+  <h2>What we never collect</h2>
+  <div class="warn">We never ask for, receive, or store your Pi passphrase, private keys, or wallet password, and we do not collect KYC identity documents. If anyone asks for these in the name of Pi Corner, it is a scam. Do not share them.</div>
+
+  <h2>How we use your data</h2>
+  <ul>
+    <li>To show listings and providers near you and let you search by type and area.</li>
+    <li>To sign you in and process payments through Pi Network.</li>
+    <li>To operate, secure, maintain, and improve the app.</li>
+    <li>To detect and prevent fraud, abuse, and violations of our Terms of Service.</li>
+    <li>To comply with legal obligations and respond to lawful requests.</li>
+  </ul>
+
+  <h2>Location</h2>
+  <p>We ask for your permission before accessing your location. You can refuse or withdraw it at any time in your browser or device settings; some features, such as nearby results, may then be limited. We use your location only while you are using the app.</p>
+
+  <h2>Who can see your data</h2>
+  <ul>
+    <li><strong>Other users:</strong> your listings and public profile (such as username, photos, descriptions, prices, and area) are visible to other users. Do not post information you want to keep private.</li>
+    <li><strong>Pi Network:</strong> for authentication and payments, under Pi Network's own terms and privacy policy.</li>
+    <li><strong>Service providers:</strong> hosting, storage, and database providers that run the app for us, bound to use data only to provide those services.</li>
+    <li><strong>Authorities:</strong> where required by law or to protect rights, safety, and against fraud.</li>
+  </ul>
+  <p>We do not sell or rent your personal data, and we do not share it with advertisers.</p>
+
+  <h2>Payments</h2>
+  <p>Payments are made in Pi through Pi Network's payment system. Blockchain transactions cannot be reversed, so check every payment before you approve it. On Testnet, apps use Test-Pi, which has no real value and may be reset at any time.</p>
+
+  <h2>How long we keep data</h2>
+  <p>We keep your data while your account is active or while it is needed to run the service. Payment records may be kept longer for accounting, dispute handling, and fraud prevention. When a listing is deleted, it is removed from public view. Data created during Testnet testing may be deleted at any time.</p>
+
+  <h2>Security</h2>
+  <p>We use HTTPS and limit access to data to what is needed to run the app. No online service is completely secure, so we cannot guarantee absolute security. Keep your Pi account and device protected.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask us to access, correct, or delete your data, object to certain uses, or withdraw your consent. You can also edit or remove your own listings and profile in the app. To make a request, contact us using the details below. We will reply within a reasonable time and may need to verify who you are first.</p>
+
+  <h2>Children</h2>
+  <p>Pi Corner is intended for adults aged 18 and over. We do not knowingly collect data from anyone under 18. If you believe a minor has given us data, contact us and we will delete it.</p>
+
+  <h2>International use</h2>
+  <p>Pi Corner is used worldwide, and our servers and providers may be located in other countries. By using the app you understand your data may be processed outside your country.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>We may update this policy. The date at the top shows the latest version. If a change is significant, we will notify you in the app. Continuing to use Pi Corner after an update means you accept it.</p>
+
+  <h2>Contact us</h2>
+  <p>Questions or requests about your privacy: <a href="mailto:REPLACE_WITH_YOUR_EMAIL">REPLACE_WITH_YOUR_EMAIL</a></p>
+</div>
+
+<!-- ============ ARABIC ============ -->
+<div data-l="ar">
+  <h1>سياسة الخصوصية</h1>
+  <p class="meta">آخر تحديث: 14 ديسمبر 2026</p>
+
+  <div class="short">
+    <p>باختصار</p>
+    <ul>
+      <li>نجمع فقط ما يحتاجه سوق محلي: بيانات حساب Pi، وموقعك، وما تقرر نشره.</li>
+      <li>لا نطلب أبدًا عبارة الاسترداد (Passphrase) أو المفاتيح الخاصة لمحفظتك.</li>
+      <li>لا نبيع بياناتك الشخصية.</li>
+    </ul>
+  </div>
+
+  <h2>من نحن ونطاق هذه السياسة</h2>
+  <p>باي كورنر (Pi Corner، ويُشار إليه بـ «نحن») تطبيق ويب مستقل يعمل داخل متصفح Pi. يتيح للمستخدمين عرض السلع المنزلية والخدمات المنزلية القريبة منهم والبحث عنها والدفع مقابلها بعملة Pi. باي كورنر غير مملوك لشبكة Pi أو لفريقها الأساسي (Pi Core Team) ولا تديره أو تزكيه. توضح هذه السياسة ما البيانات التي نجمعها ولماذا ومن يطّلع عليها وما خياراتك. باستخدامك للتطبيق فإنك توافق على هذه السياسة.</p>
+
+  <h2>البيانات التي نجمعها</h2>
+  <ul>
+    <li><strong>بيانات حساب Pi:</strong> اسم المستخدم ومعرّف المستخدم (UID) الذي تزوّدنا به شبكة Pi عند تسجيل الدخول بموافقتك، وعنوان محفظتك العام عند الحاجة لإتمام الدفع.</li>
+    <li><strong>بيانات الموقع:</strong> موقعك التقريبي أو الدقيق لعرض الإعلانات ومقدمي الخدمات القريبين منك، وذلك فقط بعد سماحك بذلك في المتصفح.</li>
+    <li><strong>المحتوى الذي تنشره:</strong> عناوين الإعلانات والأوصاف والصور والأسعار بعملة Pi والتصنيفات والمناطق، وبيانات الملف التعريفي لمقدمي الخدمات مثل الاسم والمهنة والخبرة ومنطقة العمل.</li>
+    <li><strong>معلومات التواصل</strong> التي تختار مشاركتها داخل إعلانك أو ملفك.</li>
+    <li><strong>سجلات المدفوعات:</strong> معرّف عملية الدفع في Pi والمبلغ والحالة والوقت. لا نجمع بيانات بنكية أو بطاقات.</li>
+    <li><strong>بيانات تقنية:</strong> نوع الجهاز والمتصفح وعنوان IP واللغة وسجلات الاستخدام والأخطاء الأساسية.</li>
+  </ul>
+
+  <h2>ما لا نجمعه أبدًا</h2>
+  <div class="warn">لا نطلب ولا نستلم ولا نخزّن عبارة الاسترداد (Passphrase) أو المفاتيح الخاصة أو كلمة مرور محفظتك في Pi، ولا نجمع مستندات التحقق من الهوية (KYC). إذا طلب منك أي شخص ذلك باسم باي كورنر فهو احتيال، فلا تشاركها.</div>
+
+  <h2>كيف نستخدم بياناتك</h2>
+  <ul>
+    <li>لعرض الإعلانات ومقدمي الخدمات القريبين منك وتمكينك من البحث حسب النوع والمنطقة.</li>
+    <li>لتسجيل دخولك ومعالجة المدفوعات عبر شبكة Pi.</li>
+    <li>لتشغيل التطبيق وحمايته وصيانته وتحسينه.</li>
+    <li>لاكتشاف الاحتيال وإساءة الاستخدام ومخالفات شروط الاستخدام ومنعها.</li>
+    <li>للامتثال للالتزامات القانونية والرد على الطلبات القانونية.</li>
+  </ul>
+
+  <h2>الموقع الجغرافي</h2>
+  <p>نطلب إذنك قبل الوصول إلى موقعك. يمكنك الرفض أو سحب الإذن في أي وقت من إعدادات المتصفح أو الجهاز، وقد تتأثر بعض الميزات مثل النتائج القريبة. نستخدم موقعك فقط أثناء استخدامك للتطبيق.</p>
+
+  <h2>من يمكنه رؤية بياناتك</h2>
+  <ul>
+    <li><strong>المستخدمون الآخرون:</strong> إعلاناتك وملفك العام (مثل اسم المستخدم والصور والأوصاف والأسعار والمنطقة) ظاهرة للآخرين. لا تنشر معلومات تريد إبقاءها خاصة.</li>
+    <li><strong>شبكة Pi:</strong> لأغراض تسجيل الدخول والمدفوعات، وفق شروطها وسياسة الخصوصية الخاصة بها.</li>
+    <li><strong>مزودو الخدمات التقنية:</strong> الاستضافة والتخزين وقواعد البيانات التي تشغّل التطبيق لحسابنا، وهم ملزمون باستخدام البيانات لتقديم هذه الخدمات فقط.</li>
+    <li><strong>الجهات الرسمية:</strong> عندما يقتضي القانون ذلك أو لحماية الحقوق والسلامة ومنع الاحتيال.</li>
+  </ul>
+  <p>لا نبيع بياناتك الشخصية ولا نؤجرها ولا نشاركها مع المعلنين.</p>
+
+  <h2>المدفوعات</h2>
+  <p>تتم المدفوعات بعملة Pi عبر نظام الدفع في شبكة Pi. معاملات البلوكتشين لا يمكن التراجع عنها، لذا راجع كل عملية دفع جيدًا قبل الموافقة عليها. في بيئة Testnet تُستخدم عملة Test-Pi وهي بلا قيمة حقيقية وقد تُعاد تهيئتها في أي وقت.</p>
+
+  <h2>مدة الاحتفاظ بالبيانات</h2>
+  <p>نحتفظ ببياناتك طالما كان حسابك نشطًا أو كانت لازمة لتشغيل الخدمة. وقد نحتفظ بسجلات الدفع مدة أطول لأغراض المحاسبة ومعالجة النزاعات ومنع الاحتيال. عند حذف إعلان يُزال من العرض العام. والبيانات التي تُنشأ أثناء تجارب Testnet قد تُحذف في أي وقت.</p>
+
+  <h2>الأمان</h2>
+  <p>نستخدم بروتوكول HTTPS ونقصر الوصول إلى البيانات على ما يلزم لتشغيل التطبيق. لا توجد خدمة إلكترونية آمنة تمامًا، لذلك لا يمكننا ضمان أمان مطلق. احرص على حماية حسابك في Pi وجهازك.</p>
+
+  <h2>حقوقك</h2>
+  <p>يمكنك أن تطلب منا الاطلاع على بياناتك أو تصحيحها أو حذفها، أو الاعتراض على بعض الاستخدامات، أو سحب موافقتك. ويمكنك أيضًا تعديل إعلاناتك وملفك أو حذفها من داخل التطبيق. لتقديم طلب تواصل معنا عبر البيانات أدناه، وسنرد خلال مدة معقولة وقد نحتاج أولًا إلى التحقق من هويتك.</p>
+
+  <h2>الأطفال</h2>
+  <p>باي كورنر مخصص للبالغين من عمر 18 عامًا فأكثر. لا نجمع عن علم بيانات من أي شخص دون 18 عامًا. إذا اعتقدت أن قاصرًا زوّدنا ببيانات فتواصل معنا وسنحذفها.</p>
+
+  <h2>الاستخدام الدولي</h2>
+  <p>يُستخدم باي كورنر في أنحاء العالم، وقد تكون خوادمنا ومزودو الخدمة لدينا في دول أخرى. باستخدامك للتطبيق تدرك أن بياناتك قد تُعالج خارج بلدك.</p>
+
+  <h2>التعديلات على هذه السياسة</h2>
+  <p>قد نحدّث هذه السياسة، ويبيّن التاريخ في أعلاها آخر نسخة. وإذا كان التعديل جوهريًا فسنخطرك داخل التطبيق. استمرارك في استخدام باي كورنر بعد التحديث يعني قبولك له.</p>
+
+  <h2>تواصل معنا</h2>
+  <p>للاستفسارات أو الطلبات المتعلقة بخصوصيتك: <a href="mailto:REPLACE_WITH_YOUR_EMAIL">REPLACE_WITH_YOUR_EMAIL</a></p>
+</div>
+
+</main>
+
+<footer>
+  <span data-l="en">See also: <a href="term.html">Terms of Service</a></span>
+  <span data-l="ar">انظر أيضًا: <a href="term.html">شروط الاستخدام</a></span>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement;
+  var btnAr=document.getElementById('btn-ar');
+  var btnEn=document.getElementById('btn-en');
+  function setLang(l){
+    html.lang=l;
+    html.dir=(l==='ar')?'rtl':'ltr';
+    btnAr.setAttribute('aria-pressed', l==='ar');
+    btnEn.setAttribute('aria-pressed', l==='en');
+  }
+  btnAr.addEventListener('click',function(){setLang('ar')});
+  btnEn.addEventListener('click',function(){setLang('en')});
+  var pref=(navigator.language||'en').toLowerCase().indexOf('ar')===0?'ar':'en';
+  setLang(pref);
+})();
+</script>
+</body>
+</html>
