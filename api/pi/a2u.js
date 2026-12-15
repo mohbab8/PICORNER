@@ -22,9 +22,14 @@ module.exports = async (req, res) => {
     const apiKey = process.env.PI_API_KEY;
     const walletSeed = process.env.PI_WALLET_SEED;
     if (!apiKey || !walletSeed) {
-      return res
-        .status(500)
-        .json({ error: "Missing PI_API_KEY or PI_WALLET_SEED in Vercel" });
+      const missing = [];
+      if (!apiKey) missing.push("PI_API_KEY");
+      if (!walletSeed) missing.push("PI_WALLET_SEED");
+      return res.status(500).json({
+        error: "Missing env variable(s): " + missing.join(" + "),
+        vercelEnv: process.env.VERCEL_ENV || "unknown",
+        vercelUrl: process.env.VERCEL_URL || "unknown",
+      });
     }
 
     const headers = {
