@@ -10,7 +10,7 @@
 <style>
 :root{
   --ink:#241A44; --violet:#5B3FD1; --saffron:#F2A900; --paper:#F5F3FA;
-  --card:#FFFFFF; --line:#E1DCEE; --mute:#6E6789; --ok:#1C8A5B; --bad:#C23A3A;
+  --card:#FFFFFF; --line:#E1DCEE; --mute:#6E6789; --ok:#1C8A5B; --bad:#C23A3A; --wa:#128C4A;
   color-scheme: light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -22,14 +22,16 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* الهيدر */
 .top{background:var(--ink);color:#fff;padding:14px 16px 22px;position:relative;overflow:hidden}
 .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.top-actions{display:flex;gap:8px;align-items:center}
 .brand{font-weight:800;font-size:22px;letter-spacing:.2px}
 .brand b{color:var(--saffron)}
-.login{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+.login,.lang{background:transparent;border:1.5px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
 .login.on{border-color:var(--saffron);color:var(--saffron)}
-.hero{position:relative;z-index:1;margin-top:18px;max-width:70%}
-.hero h1{font-size:24px;line-height:1.35;font-weight:800}
+.hero{position:relative;z-index:1;margin-top:18px;max-width:78%}
+.hero h1{font-size:22px;line-height:1.4;font-weight:800}
 .hero p{margin-top:6px;color:#CFC6EE;font-size:15px}
-.rings{position:absolute;left:-60px;bottom:-70px;width:230px;height:230px;border-radius:50%;
+.hero .count{font-size:13px;color:var(--saffron)}
+.rings{position:absolute;inset-inline-end:-60px;bottom:-70px;width:230px;height:230px;border-radius:50%;
   background:repeating-radial-gradient(circle at center,transparent 0 22px,rgba(242,169,0,.55) 22px 24px);opacity:.85}
 .rings::after{content:"";position:absolute;inset:0;margin:auto;width:14px;height:14px;border-radius:50%;background:var(--saffron)}
 
@@ -41,17 +43,25 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .status{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:15px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .status button{background:var(--violet);color:#fff;border:0;border-radius:10px;padding:8px 14px;cursor:pointer;font-weight:500}
 
+/* التبويبات (الفئات) */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-weight:500;color:var(--ink)}
+.chip.active{background:var(--violet);border-color:var(--violet);color:#fff}
+.chips.kinds .chip{font-weight:700}
+
 /* الإعلانات */
 .list{display:flex;flex-direction:column;gap:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;cursor:pointer;text-align:right;width:100%}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;cursor:pointer;text-align:start;width:100%;align-items:center}
 .item:hover{border-color:var(--violet)}
-.badge{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px}
+.badge{flex:0 0 auto;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:12px;text-align:center}
 .badge.good{background:#EDE8FB;color:var(--violet)}
 .badge.service{background:#FFF1CC;color:#8A5E00}
+.thumb{flex:0 0 auto;width:56px;height:56px;border-radius:12px;object-fit:cover;background:var(--paper)}
 .item-body{flex:1;min-width:0}
 .item-title{font-weight:700;font-size:17px}
 .item-meta{color:var(--mute);font-size:14px;margin-top:2px}
-.item-side{text-align:left;white-space:nowrap}
+.item-side{text-align:end;white-space:nowrap}
 .price{font-weight:800;font-size:18px;color:var(--violet)}
 .dist{font-size:13px;color:var(--ok);font-weight:500}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
@@ -67,8 +77,12 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn.alt{background:#fff;color:var(--violet);border:1.5px solid var(--violet)}
 .btn.gold{background:var(--saffron);color:var(--ink)}
+.btn.wa{background:var(--wa);color:#fff}
+.btn.done{border-color:var(--ok);color:var(--ok)}
 .btn + .btn{margin-top:8px}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.photos-prev{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.photos-prev img{width:76px;height:76px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer}
 
 /* التنقل السفلي */
 nav{position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:calc(env(safe-area-inset-bottom) + 34px);z-index:5}
@@ -78,10 +92,12 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 /* نافذة التفاصيل */
 .sheet-bg{position:fixed;inset:0;background:rgba(36,26,68,.55);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .sheet-bg.open{display:flex}
-.sheet{background:#fff;width:100%;max-width:720px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto;transition:transform .25s ease}
+.sheet{background:#fff;width:100%;max-width:720px;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom) + 24px);max-height:88vh;overflow:auto;transition:transform .25s ease}
 .sheet h2{font-size:21px}
 .sheet .row{display:flex;justify-content:space-between;align-items:center;margin:8px 0}
 .sheet p{margin:10px 0;white-space:pre-wrap}
+.gallery{display:flex;gap:8px;overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.gallery img{height:200px;max-width:85%;flex:0 0 auto;border-radius:12px;object-fit:cover;background:var(--paper)}
 .toast{position:fixed;bottom:140px;inset-inline:16px;margin:auto;max-width:420px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;text-align:center;z-index:30;display:none}
 .toast.show{display:block}
 @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
@@ -92,11 +108,15 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 <header class="top">
   <div class="top-row">
     <div class="brand">Pi <b>Corner</b></div>
-    <button class="login" id="loginBtn" type="button">تسجيل الدخول بـ Pi</button>
+    <div class="top-actions">
+      <button class="lang" id="langBtn" type="button">EN</button>
+      <button class="login" id="loginBtn" type="button"></button>
+    </div>
   </div>
   <div class="hero">
-    <h1>اشترِ وبِع في منطقتك</h1>
-    <p id="heroCount">فعّل موقعك لترى الإعلانات القريبة</p>
+    <h1 data-i18n="heroTitle"></h1>
+    <p data-i18n="heroSub"></p>
+    <p class="count" id="heroCount"></p>
   </div>
   <div class="rings" aria-hidden="true"></div>
 </header>
@@ -105,10 +125,12 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
   <!-- الرئيسية -->
   <section class="screen active" id="screen-home">
     <div class="status" id="locStatus">
-      <span id="locText">الموقع غير مفعّل</span>
-      <button type="button" id="locBtn">تحديد موقعي</button>
+      <span id="locText"></span>
+      <button type="button" id="locBtn" data-i18n="locBtn"></button>
     </div>
-    <div class="section-title" id="homeTitle">أحدث الإعلانات</div>
+    <div class="chips kinds" id="kindChips"></div>
+    <div class="chips" id="catChips"></div>
+    <div class="section-title" id="homeTitle"></div>
     <div class="list" id="homeList"></div>
   </section>
 
@@ -116,43 +138,35 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
   <section class="screen" id="screen-search">
     <div class="panel">
       <div class="field">
-        <label for="q">ابحث عن</label>
-        <input id="q" type="search" placeholder="مثال: غسالة، سباك، كنبة">
+        <label for="q" data-i18n="sQ"></label>
+        <input id="q" type="search" data-i18n-ph="sQPh">
       </div>
       <div class="grid">
         <div class="field">
-          <label for="sKind">النوع</label>
+          <label for="sKind" data-i18n="fKind"></label>
           <select id="sKind">
-            <option value="">الكل</option>
-            <option value="good">سلع</option>
-            <option value="service">خدمات</option>
+            <option value="" data-i18n="all"></option>
+            <option value="good" data-i18n="goods"></option>
+            <option value="service" data-i18n="services"></option>
           </select>
         </div>
         <div class="field">
-          <label for="sCat">الفئة</label>
+          <label for="sCat" data-i18n="fCat"></label>
           <select id="sCat"></select>
         </div>
         <div class="field">
-          <label for="sRadius">المسافة</label>
-          <select id="sRadius">
-            <option value="0">أي مسافة</option>
-            <option value="1">حتى 1 كم</option>
-            <option value="5" selected>حتى 5 كم</option>
-            <option value="10">حتى 10 كم</option>
-            <option value="25">حتى 25 كم</option>
-            <option value="50">حتى 50 كم</option>
-            <option value="100">حتى 100 كم</option>
-          </select>
+          <label for="sRadius" data-i18n="sRadius"></label>
+          <select id="sRadius"></select>
         </div>
         <div class="field">
-          <label for="sMax">أعلى سعر (Pi)</label>
-          <input id="sMax" type="number" min="0" step="any" inputmode="decimal" placeholder="بدون حد">
+          <label for="sMax" data-i18n="sMax"></label>
+          <input id="sMax" type="number" min="0" step="any" inputmode="decimal" data-i18n-ph="sMaxPh">
         </div>
       </div>
-      <button class="btn" type="button" id="searchBtn">بحث بالموقع</button>
-      <div class="hint">يعتمد البحث على موقعك الحالي. إذا لم تسمح بالموقع تُعرض كل النتائج بدون ترتيب بالمسافة.</div>
+      <button class="btn" type="button" id="searchBtn" data-i18n="searchBtn"></button>
+      <div class="hint" data-i18n="searchHint"></div>
     </div>
-    <div class="section-title" style="margin-top:18px" id="searchTitle">النتائج</div>
+    <div class="section-title" style="margin-top:18px" id="searchTitle"></div>
     <div class="list" id="searchList"></div>
   </section>
 
@@ -161,43 +175,55 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
     <div class="panel">
       <div class="grid">
         <div class="field">
-          <label for="aKind">النوع</label>
+          <label for="aKind" data-i18n="fKind"></label>
           <select id="aKind">
-            <option value="good">سلعة للبيع</option>
-            <option value="service">خدمة</option>
+            <option value="good" data-i18n="aGood"></option>
+            <option value="service" data-i18n="aService"></option>
           </select>
         </div>
         <div class="field">
-          <label for="aCat">الفئة</label>
+          <label for="aCat" data-i18n="fCat"></label>
           <select id="aCat"></select>
         </div>
       </div>
       <div class="field">
-        <label for="aTitle">عنوان الإعلان</label>
-        <input id="aTitle" maxlength="80" placeholder="مثال: ثلاجة بحالة جيدة">
+        <label for="aTitle" data-i18n="aTitle"></label>
+        <input id="aTitle" maxlength="80" data-i18n-ph="aTitlePh">
       </div>
       <div class="field">
-        <label for="aPrice">السعر بعملة Pi</label>
+        <label for="aPrice" data-i18n="aPrice"></label>
         <input id="aPrice" type="number" min="0" step="any" inputmode="decimal" placeholder="0">
       </div>
       <div class="field">
-        <label for="aDesc">الوصف</label>
-        <textarea id="aDesc" maxlength="500" placeholder="اكتب التفاصيل: الحالة، المنطقة، أوقات التواصل"></textarea>
+        <label for="aDesc" data-i18n="aDesc"></label>
+        <textarea id="aDesc" maxlength="500" data-i18n-ph="aDescPh"></textarea>
       </div>
       <div class="field">
-        <label for="aPhone">رقم التواصل</label>
-        <input id="aPhone" type="tel" inputmode="tel" placeholder="مع رمز الدولة">
+        <label for="aWa" data-i18n="aWa"></label>
+        <input id="aWa" type="tel" inputmode="tel" data-i18n-ph="aWaPh">
       </div>
-      <button class="btn gold" type="button" id="publishBtn">انشر الإعلان</button>
-      <div class="hint">سيُحفظ موقعك الحالي مع الإعلان ليظهر للناس القريبين منك.</div>
+      <div class="field">
+        <label data-i18n="aPhotos"></label>
+        <input id="aPhotos" type="file" accept="image/*" multiple hidden>
+        <button type="button" class="btn alt" id="photoBtn" data-i18n="aPhotosBtn"></button>
+        <div class="photos-prev" id="photoPrev"></div>
+        <div class="hint" id="photoHint" data-i18n="aPhotosHint"></div>
+      </div>
+      <div class="field">
+        <label for="aLocName" data-i18n="aLocName"></label>
+        <input id="aLocName" maxlength="100" data-i18n-ph="aLocNamePh">
+        <button type="button" class="btn alt" id="aLocBtn" style="margin-top:8px"></button>
+      </div>
+      <button class="btn gold" type="button" id="publishBtn" data-i18n="publish"></button>
+      <div class="hint" data-i18n="publishHint"></div>
     </div>
   </section>
 </main>
 
 <nav>
-  <button type="button" data-tab="home" class="active">قريب مني</button>
-  <button type="button" data-tab="search">بحث</button>
-  <button type="button" data-tab="add">أضف إعلان</button>
+  <button type="button" data-tab="home" class="active" data-i18n="navHome"></button>
+  <button type="button" data-tab="search" data-i18n="navSearch"></button>
+  <button type="button" data-tab="add" data-i18n="navAdd"></button>
 </nav>
 
 <div class="sheet-bg" id="sheetBg">
@@ -213,24 +239,160 @@ const BACKEND_URL = window.location.origin;   // الخادم على نفس را
 /* قاعدة البيانات (Supabase) */
 const SB_URL = 'https://aelgkvermusvakjhdtvg.supabase.co';
 const SB_KEY = 'sb_publishable_sJI2Yl1LqqLkP2B-qxHwQw_h_AYF_yu';
+const IMG_PREFIX = SB_URL + '/storage/v1/object/public/ad-images/';
+const MAX_PHOTOS = 3;
 
+/* ===== الفئات ===== */
 const CATS = {
-  good: ['أجهزة كهربائية','أدوات منزلية','أثاث','ملابس','أخرى'],
-  service: ['كهربائي','سباك','نجار','نظافة','أخرى']
+  good: ['appliances','electronics','housewares','furniture','clothes','vehicles','other_good'],
+  service: ['electrician','plumber','carpenter','cleaning','painter','ac','moving','repair','other_service']
 };
-const KIND = { good: 'سلعة', service: 'خدمة' };
+const CAT_LABELS = {
+  appliances:{ar:'أجهزة كهربائية',en:'Home appliances'},
+  electronics:{ar:'إلكترونيات',en:'Electronics'},
+  housewares:{ar:'أدوات منزلية',en:'Household items'},
+  furniture:{ar:'أثاث',en:'Furniture'},
+  clothes:{ar:'ملابس',en:'Clothing'},
+  vehicles:{ar:'سيارات ودراجات',en:'Vehicles & bikes'},
+  other_good:{ar:'أخرى',en:'Other'},
+  electrician:{ar:'كهربائي',en:'Electrician'},
+  plumber:{ar:'سباك',en:'Plumber'},
+  carpenter:{ar:'نجار',en:'Carpenter'},
+  cleaning:{ar:'نظافة',en:'Cleaning'},
+  painter:{ar:'دهان',en:'Painter'},
+  ac:{ar:'تكييف وتبريد',en:'AC & cooling'},
+  moving:{ar:'نقل أثاث',en:'Moving'},
+  repair:{ar:'صيانة أجهزة',en:'Appliance repair'},
+  other_service:{ar:'أخرى',en:'Other'}
+};
+
+/* ===== اللغات ===== */
+const STR = {
+ar:{
+  login:'تسجيل الدخول بـ Pi',
+  heroTitle:'بيع واشترِ بكل سهولة عبر Pi Corner',
+  heroSub:'واحصل على ما تريده من خدمات من مكان واحد',
+  heroLoc:'فعّل موقعك لترى الإعلانات القريبة',
+  heroNear:n => n + ' إعلان ضمن 5 كم منك',
+  locOff:'الموقع غير مفعّل', locOn:'تم تحديد موقعك', locBtn:'تحديد موقعي',
+  homeNew:'أحدث الإعلانات', homeNear:'الأقرب إليك',
+  navHome:'قريب مني', navSearch:'بحث', navAdd:'أضف إعلان',
+  all:'الكل', goods:'سلع', services:'خدمات', allCats:'كل الفئات',
+  fKind:'النوع', fCat:'الفئة',
+  sQ:'ابحث عن', sQPh:'مثال: غسالة، سباك، كنبة',
+  sRadius:'المسافة', any:'أي مسافة', upTo:n => 'حتى ' + n + ' كم',
+  sMax:'أعلى سعر (Pi)', sMaxPh:'بدون حد',
+  searchBtn:'بحث بالموقع',
+  searchHint:'يعتمد البحث على موقعك الحالي. إذا لم تسمح بالموقع تُعرض كل النتائج بدون ترتيب بالمسافة.',
+  results:n => n + ' نتيجة',
+  aGood:'سلعة للبيع', aService:'خدمة',
+  aTitle:'عنوان الإعلان', aTitlePh:'مثال: ثلاجة بحالة جيدة',
+  aPrice:'السعر بعملة Pi',
+  aDesc:'الوصف', aDescPh:'اكتب التفاصيل: الحالة، أوقات التواصل',
+  aWa:'رقم الواتساب', aWaPh:'مع رمز الدولة، مثال: 2010xxxxxxxx',
+  aPhotos:'صور السلعة (حتى 3)', aPhotosBtn:'إضافة صور', aPhotosHint:'اضغط على الصورة لحذفها.',
+  aLocName:'المنطقة / العنوان (اختياري)', aLocNamePh:'مثال: حي الزهور، المدينة',
+  aLocBtn:'تحديد موقع السلعة (GPS)', aLocSet:'تم تحديد موقع السلعة ✓',
+  publish:'انشر الإعلان',
+  publishHint:'سيظهر إعلانك للناس القريبين من موقع السلعة.',
+  kGood:'سلعة', kService:'خدمة',
+  noAds:'لا توجد إعلانات بعد. كن أول من ينشر.',
+  noResults:'لا توجد نتائج. جرّب مسافة أكبر أو غيّر الفئة.',
+  away:d => 'يبعد عنك ' + d,
+  noDesc:'لا يوجد وصف.',
+  showMap:'عرض موقع السلعة على الخريطة',
+  waBtn:'تواصل عبر واتساب',
+  noContact:'لا يوجد رقم تواصل لهذا الإعلان.',
+  buy:'اشترِ بـ Pi', close:'إغلاق',
+  unitM:'م', unitKm:'كم',
+  tNoGeo:'جهازك لا يدعم تحديد الموقع',
+  tNoLoc:'لم نتمكن من الوصول لموقعك. اسمح بالموقع من إعدادات المتصفح.',
+  tOpenPi:'افتح التطبيق من متصفح Pi',
+  tPayNoServer:'الدفع سيُفعّل بعد ربط الخادم. هذه نسخة تجريبية.',
+  tCancel:'تم إلغاء الدفع', tPayErr:'حدث خطأ في الدفع، حاول مرة أخرى', tPayStart:'تعذر بدء الدفع',
+  tLoginPi:'افتح التطبيق من متصفح Pi للدخول', tLoginErr:'تعذر تسجيل الدخول',
+  errTitle:'اكتب عنواناً واضحاً للإعلان', errPrice:'اكتب السعر بعملة Pi',
+  errWa:'اكتب رقم واتساب صحيحاً مع رمز الدولة', errLoc:'حدد موقع السلعة أولاً',
+  tPublished:'تم نشر الإعلان',
+  tLoadErr:'تعذر تحميل الإعلانات: ', tPubErr:'تعذر نشر الإعلان: ',
+  photoMax:'الحد الأقصى 3 صور', photoErr:'تعذر قراءة الصورة'
+},
+en:{
+  login:'Log in with Pi',
+  heroTitle:'Buy and sell with ease on Pi Corner',
+  heroSub:'and get every service you need in one place',
+  heroLoc:'Turn on your location to see nearby ads',
+  heroNear:n => n + ' ads within 5 km of you',
+  locOff:'Location is off', locOn:'Location detected', locBtn:'Find my location',
+  homeNew:'Latest ads', homeNear:'Closest to you',
+  navHome:'Nearby', navSearch:'Search', navAdd:'Post an ad',
+  all:'All', goods:'Goods', services:'Services', allCats:'All categories',
+  fKind:'Type', fCat:'Category',
+  sQ:'Search for', sQPh:'e.g. washer, plumber, sofa',
+  sRadius:'Distance', any:'Any distance', upTo:n => 'Up to ' + n + ' km',
+  sMax:'Max price (Pi)', sMaxPh:'No limit',
+  searchBtn:'Search near me',
+  searchHint:'Search uses your current location. If you do not allow location, all results are shown without distance sorting.',
+  results:n => n + (n === 1 ? ' result' : ' results'),
+  aGood:'Item for sale', aService:'Service',
+  aTitle:'Ad title', aTitlePh:'e.g. Fridge in good condition',
+  aPrice:'Price in Pi',
+  aDesc:'Description', aDescPh:'Details: condition, best time to contact',
+  aWa:'WhatsApp number', aWaPh:'With country code, e.g. 2010xxxxxxxx',
+  aPhotos:'Item photos (up to 3)', aPhotosBtn:'Add photos', aPhotosHint:'Tap a photo to remove it.',
+  aLocName:'Area / address (optional)', aLocNamePh:'e.g. Downtown, City name',
+  aLocBtn:'Set item location (GPS)', aLocSet:'Item location set ✓',
+  publish:'Publish ad',
+  publishHint:'Your ad will be shown to people near the item location.',
+  kGood:'Item', kService:'Service',
+  noAds:'No ads yet. Be the first to post.',
+  noResults:'No results. Try a wider distance or another category.',
+  away:d => d + ' away from you',
+  noDesc:'No description.',
+  showMap:'Show item location on map',
+  waBtn:'Contact on WhatsApp',
+  noContact:'This ad has no contact number.',
+  buy:'Buy with Pi', close:'Close',
+  unitM:'m', unitKm:'km',
+  tNoGeo:'Your device does not support location',
+  tNoLoc:'Could not get your location. Allow location in your browser settings.',
+  tOpenPi:'Open the app in Pi Browser',
+  tPayNoServer:'Payments will be enabled once the server is connected. This is a test version.',
+  tCancel:'Payment cancelled', tPayErr:'Payment error, please try again', tPayStart:'Could not start the payment',
+  tLoginPi:'Open the app in Pi Browser to log in', tLoginErr:'Could not log in',
+  errTitle:'Write a clear ad title', errPrice:'Enter the price in Pi',
+  errWa:'Enter a valid WhatsApp number with country code', errLoc:'Set the item location first',
+  tPublished:'Ad published',
+  tLoadErr:'Could not load ads: ', tPubErr:'Could not publish the ad: ',
+  photoMax:'Maximum 3 photos', photoErr:'Could not read the photo'
+}
+};
+
+let lang = 'ar';
+try{ const s = localStorage.getItem('pc_lang'); if(s === 'en' || s === 'ar') lang = s; }catch(e){}
+
+function t(k, ...a){
+  const v = (STR[lang] && STR[lang][k] !== undefined) ? STR[lang][k] : STR.ar[k];
+  if(v === undefined) return k;
+  return typeof v === 'function' ? v(...a) : v;
+}
+function catLabel(k){ return CAT_LABELS[k] ? CAT_LABELS[k][lang] : k; }
 
 /* ===== الحالة ===== */
 let user = null;
-let pos = null;
+let pos = null;          // موقع المستخدم الحالي
+let itemPos = null;      // موقع السلعة عند النشر
 let listings = [];
+let photos = [];         // {blob, url}
+let homeKind = '';
+let homeCat = '';
 
 /* ===== أدوات ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg, ms){
-  const t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms || 3200);
+  const el = $('toast'); el.textContent = msg; el.classList.add('show');
+  clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('show'), ms || 3200);
 }
 function haversine(a, b){
   const R = 6371, r = x => x * Math.PI / 180;
@@ -244,12 +406,48 @@ function distOf(l){
 }
 function fmtDist(km){
   if(km == null) return '';
-  return km < 1 ? Math.round(km * 1000) + ' م' : km.toFixed(1) + ' كم';
+  return km < 1 ? Math.round(km * 1000) + ' ' + t('unitM') : km.toFixed(1) + ' ' + t('unitKm');
 }
 function fillCats(sel, kind, withAll){
-  const list = kind ? CATS[kind] : [...new Set([...CATS.good, ...CATS.service])];
-  sel.innerHTML = (withAll ? '<option value="">كل الفئات</option>' : '') +
-    list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  const prev = sel.value;
+  const list = kind ? CATS[kind] : [...CATS.good, ...CATS.service];
+  sel.innerHTML = (withAll ? `<option value="">${esc(t('allCats'))}</option>` : '') +
+    list.map(c => `<option value="${esc(c)}">${esc(catLabel(c))}</option>`).join('');
+  if([...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+function fillRadius(){
+  const sel = $('sRadius'); const prev = sel.value || '5';
+  sel.innerHTML = [0,1,5,10,25,50,100].map(v =>
+    `<option value="${v}">${esc(v ? t('upTo', v) : t('any'))}</option>`).join('');
+  sel.value = prev;
+}
+function parseImages(v){
+  if(!v) return [];
+  try{
+    const a = JSON.parse(v);
+    return Array.isArray(a) ? a.filter(u => typeof u === 'string' && u.startsWith(IMG_PREFIX)).slice(0, MAX_PHOTOS) : [];
+  }catch(e){ return []; }
+}
+
+/* ===== اللغة ===== */
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+  $('langBtn').textContent = lang === 'ar' ? 'EN' : 'ع';
+  $('loginBtn').textContent = user ? '@' + user.username : t('login');
+  fillCats($('sCat'), $('sKind').value, true);
+  fillCats($('aCat'), $('aKind').value, false);
+  fillRadius();
+  updateLocBtn();
+  closeDetail();
+  renderAll();
+}
+function toggleLang(){
+  lang = lang === 'ar' ? 'en' : 'ar';
+  try{ localStorage.setItem('pc_lang', lang); }catch(e){}
+  applyLang();
 }
 
 /* ===== قاعدة البيانات ===== */
@@ -265,11 +463,13 @@ function fromRow(r){
   return {
     id: String(r.id),
     kind: r.type === 'service' ? 'service' : 'good',
-    cat: r.cat || 'أخرى',
+    cat: r.cat || (r.type === 'service' ? 'other_service' : 'other_good'),
     title: r.title || '',
     price: Number(r.price_pi) || 0,
     desc: r.description || '',
     phone: r.phone || '',
+    locName: r.location || '',
+    images: parseImages(r.image_url),
     lat: r.lat,
     lng: r.lng,
     created: r.created_at || ''
@@ -278,49 +478,69 @@ function fromRow(r){
 async function loadListings(){
   try{
     const res = await sb('ads?select=*&order=created_at.desc&limit=200');
-    if(!res.ok){ const t = await res.text(); throw new Error(res.status + ' ' + t.slice(0, 160)); }
+    if(!res.ok){ const tx = await res.text(); throw new Error(res.status + ' ' + tx.slice(0, 160)); }
     const rows = await res.json();
     listings = rows.map(fromRow);
     renderAll();
   }catch(e){
-    toast('تعذر تحميل الإعلانات: ' + e.message, 15000);
+    toast(t('tLoadErr') + e.message, 15000);
   }
 }
 
 /* ===== الموقع ===== */
 function getLocation(){
   return new Promise(resolve => {
-    if(!navigator.geolocation){ toast('جهازك لا يدعم تحديد الموقع'); return resolve(null); }
+    if(!navigator.geolocation){ toast(t('tNoGeo')); return resolve(null); }
     navigator.geolocation.getCurrentPosition(
       p => {
         pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-        $('locText').textContent = 'تم تحديد موقعك';
         renderAll();
         resolve(pos);
       },
-      () => { toast('لم نتمكن من الوصول لموقعك. اسمح بالموقع من إعدادات المتصفح.'); resolve(null); },
+      () => { toast(t('tNoLoc')); resolve(null); },
       { enableHighAccuracy:true, timeout:12000, maximumAge:60000 }
     );
   });
 }
+function updateLocBtn(){
+  const b = $('aLocBtn');
+  b.textContent = itemPos ? t('aLocSet') : t('aLocBtn');
+  b.classList.toggle('done', !!itemPos);
+}
+async function setItemLocation(){
+  const p = await getLocation();
+  if(p){ itemPos = { lat: p.lat, lng: p.lng }; updateLocBtn(); }
+}
 
 /* ===== العرض ===== */
+function chipsHTML(){
+  const kinds = [['', 'all'], ['good', 'goods'], ['service', 'services']];
+  $('kindChips').innerHTML = kinds.map(([v, k]) =>
+    `<button type="button" class="chip${homeKind === v ? ' active' : ''}" data-kind="${v}">${esc(t(k))}</button>`).join('');
+  const cats = homeKind ? CATS[homeKind] : [...CATS.good, ...CATS.service];
+  $('catChips').innerHTML =
+    `<button type="button" class="chip${homeCat === '' ? ' active' : ''}" data-cat="">${esc(t('all'))}</button>` +
+    cats.map(c => `<button type="button" class="chip${homeCat === c ? ' active' : ''}" data-cat="${esc(c)}">${esc(catLabel(c))}</button>`).join('');
+}
 function itemHTML(l){
   const d = distOf(l);
+  const lead = l.images.length
+    ? `<img class="thumb" src="${esc(l.images[0])}" alt="" loading="lazy">`
+    : `<div class="badge ${l.kind}">${esc(t(l.kind === 'good' ? 'kGood' : 'kService'))}</div>`;
   return `<button class="item" type="button" data-id="${esc(l.id)}">
-    <div class="badge ${l.kind}">${KIND[l.kind]}</div>
+    ${lead}
     <div class="item-body">
       <div class="item-title">${esc(l.title)}</div>
-      <div class="item-meta">${esc(l.cat)}</div>
+      <div class="item-meta">${esc(catLabel(l.cat))}${l.locName ? ' · ' + esc(l.locName) : ''}</div>
     </div>
     <div class="item-side">
       <div class="price">${esc(l.price)} π</div>
-      <div class="dist">${d != null ? fmtDist(d) : ''}</div>
+      <div class="dist">${d != null ? esc(fmtDist(d)) : ''}</div>
     </div>
   </button>`;
 }
 function renderInto(el, items, emptyMsg){
-  el.innerHTML = items.length ? items.map(itemHTML).join('') : `<div class="empty">${emptyMsg}</div>`;
+  el.innerHTML = items.length ? items.map(itemHTML).join('') : `<div class="empty">${esc(emptyMsg)}</div>`;
 }
 function sorted(items){
   return [...items].sort((a, b) => {
@@ -332,11 +552,16 @@ function sorted(items){
   });
 }
 function renderHome(){
-  renderInto($('homeList'), sorted(listings), 'لا توجد إعلانات بعد. كن أول من ينشر.');
-  $('homeTitle').textContent = pos ? 'الأقرب إليك' : 'أحدث الإعلانات';
+  chipsHTML();
+  const items = listings.filter(l => (!homeKind || l.kind === homeKind) && (!homeCat || l.cat === homeCat));
+  renderInto($('homeList'), sorted(items), t('noAds'));
+  $('homeTitle').textContent = pos ? t('homeNear') : t('homeNew');
+  $('locText').textContent = pos ? t('locOn') : t('locOff');
   if(pos){
     const n = listings.filter(l => { const d = distOf(l); return d != null && d <= 5; }).length;
-    $('heroCount').textContent = n + ' إعلان ضمن 5 كم منك';
+    $('heroCount').textContent = t('heroNear', n);
+  }else{
+    $('heroCount').textContent = t('heroLoc');
   }
 }
 function runSearch(){
@@ -344,16 +569,16 @@ function runSearch(){
   const kind = $('sKind').value, cat = $('sCat').value;
   const radius = parseFloat($('sRadius').value) || 0;
   const max = parseFloat($('sMax').value);
-  let res = listings.filter(l => {
+  const res = listings.filter(l => {
     if(kind && l.kind !== kind) return false;
     if(cat && l.cat !== cat) return false;
     if(!isNaN(max) && l.price > max) return false;
-    if(q && !(l.title + ' ' + l.desc + ' ' + l.cat).toLowerCase().includes(q)) return false;
+    if(q && !(l.title + ' ' + l.desc + ' ' + catLabel(l.cat) + ' ' + l.locName).toLowerCase().includes(q)) return false;
     if(radius && pos){ const d = distOf(l); if(d == null || d > radius) return false; }
     return true;
   });
-  renderInto($('searchList'), sorted(res), 'لا توجد نتائج. جرّب مسافة أكبر أو غيّر الفئة.');
-  $('searchTitle').textContent = res.length + ' نتيجة';
+  renderInto($('searchList'), sorted(res), t('noResults'));
+  $('searchTitle').textContent = t('results', res.length);
 }
 function renderAll(){ renderHome(); runSearch(); }
 
@@ -361,14 +586,25 @@ function renderAll(){ renderHome(); runSearch(); }
 function openDetail(id){
   const l = listings.find(x => x.id === id); if(!l) return;
   const d = distOf(l);
+  const wa = String(l.phone).replace(/\D/g, '').replace(/^00/, '');
+  const gallery = l.images.length
+    ? `<div class="gallery">${l.images.map(u => `<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div>` : '';
+  const mapLink = (l.lat != null && l.lng != null)
+    ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${encodeURIComponent(l.lat + ',' + l.lng)}">${esc(t('showMap'))}</a>` : '';
+  const waLink = wa.length >= 8
+    ? `<a class="btn wa" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${wa}">${esc(t('waBtn'))}</a>`
+    : `<div class="hint">${esc(t('noContact'))}</div>`;
   $('sheet').innerHTML = `
     <h2 id="dTitle">${esc(l.title)}</h2>
-    <div class="row"><span class="item-meta">${KIND[l.kind]} · ${esc(l.cat)}</span><span class="price">${esc(l.price)} π</span></div>
-    ${d != null ? `<div class="dist">يبعد عنك ${fmtDist(d)}</div>` : ''}
-    <p>${esc(l.desc || 'لا يوجد وصف.')}</p>
-    ${l.phone ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="tel:${esc(l.phone)}">اتصل بصاحب الإعلان</a>` : '<div class="hint">لا يوجد رقم تواصل لهذا الإعلان.</div>'}
-    <button class="btn" type="button" id="buyBtn" style="margin-top:8px">اشترِ بـ Pi</button>
-    <button class="btn alt" type="button" id="closeBtn">إغلاق</button>`;
+    <div class="row"><span class="item-meta">${esc(t(l.kind === 'good' ? 'kGood' : 'kService'))} · ${esc(catLabel(l.cat))}</span><span class="price">${esc(l.price)} π</span></div>
+    ${gallery}
+    ${l.locName ? `<div class="item-meta">📍 ${esc(l.locName)}</div>` : ''}
+    ${d != null ? `<div class="dist">${esc(t('away', fmtDist(d)))}</div>` : ''}
+    <p>${esc(l.desc || t('noDesc'))}</p>
+    ${waLink}
+    ${mapLink}
+    <button class="btn" type="button" id="buyBtn" style="margin-top:8px">${esc(t('buy'))}</button>
+    <button class="btn alt" type="button" id="closeBtn">${esc(t('close'))}</button>`;
   $('sheetBg').classList.add('open');
   $('closeBtn').onclick = closeDetail;
   $('buyBtn').onclick = () => buy(l);
@@ -376,10 +612,10 @@ function openDetail(id){
 function closeDetail(){ $('sheetBg').classList.remove('open'); }
 
 async function buy(l){
-  if(!window.Pi){ toast('افتح التطبيق من متصفح Pi'); return; }
+  if(!window.Pi){ toast(t('tOpenPi')); return; }
   if(!user){ await login(); if(!user) return; }
   if(!BACKEND_URL){
-    toast('الدفع سيُفعّل بعد ربط الخادم. هذه نسخة تجريبية.');
+    toast(t('tPayNoServer'));
     return;
   }
   const post = (path, body) => fetch(BACKEND_URL + path, {
@@ -391,11 +627,11 @@ async function buy(l){
       {
         onReadyForServerApproval: paymentId => post('/api/pi/approve', { paymentId }),
         onReadyForServerCompletion: (paymentId, txid) => post('/api/pi/complete', { paymentId, txid }),
-        onCancel: () => toast('تم إلغاء الدفع'),
-        onError: () => toast('حدث خطأ في الدفع، حاول مرة أخرى')
+        onCancel: () => toast(t('tCancel')),
+        onError: () => toast(t('tPayErr'))
       }
     );
-  }catch(e){ toast('تعذر بدء الدفع'); }
+  }catch(e){ toast(t('tPayStart')); }
 }
 
 /* ===== تسجيل الدخول ===== */
@@ -403,50 +639,94 @@ function onIncompletePaymentFound(payment){
   // يُرسل لاحقاً للخادم لإكمال أي دفعة معلّقة
 }
 async function login(){
-  if(!window.Pi){ toast('افتح التطبيق من متصفح Pi للدخول'); return; }
+  if(!window.Pi){ toast(t('tLoginPi')); return; }
   try{
     const auth = await Pi.authenticate(['username','payments'], onIncompletePaymentFound);
     user = auth.user;
     $('loginBtn').textContent = '@' + user.username;
     $('loginBtn').classList.add('on');
-  }catch(e){ toast('تعذر تسجيل الدخول'); }
+  }catch(e){ toast(t('tLoginErr')); }
+}
+
+/* ===== الصور ===== */
+function compressImage(file){
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const MAX = 1000;
+      const s = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width * s), h = Math.round(img.height * s);
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      c.getContext('2d').drawImage(img, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => b ? resolve(b) : reject(new Error('compress')), 'image/jpeg', 0.78);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')); };
+    img.src = url;
+  });
+}
+function renderPhotos(){
+  $('photoPrev').innerHTML = photos.map((p, i) => `<img src="${p.url}" alt="" data-i="${i}">`).join('');
+  $('photoHint').style.display = photos.length ? '' : 'none';
+}
+async function uploadPhoto(blob){
+  const name = Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+  const res = await fetch(SB_URL + '/storage/v1/object/ad-images/' + name, {
+    method: 'POST',
+    headers: { 'apikey': SB_KEY, 'Content-Type': 'image/jpeg' },
+    body: blob
+  });
+  if(!res.ok){ const tx = await res.text(); throw new Error(res.status + ' ' + tx.slice(0, 160)); }
+  return IMG_PREFIX + name;
 }
 
 /* ===== نشر إعلان ===== */
 async function publish(){
   const title = $('aTitle').value.trim();
   const price = parseFloat($('aPrice').value);
-  const phone = $('aPhone').value.trim();
-  if(title.length < 3){ toast('اكتب عنواناً واضحاً للإعلان'); return; }
-  if(isNaN(price) || price < 0){ toast('اكتب السعر بعملة Pi'); return; }
-  if(phone.length < 6){ toast('اكتب رقم تواصل صحيحاً'); return; }
+  const wa = $('aWa').value.replace(/\D/g, '').replace(/^00/, '');
+  if(title.length < 3){ toast(t('errTitle')); return; }
+  if(isNaN(price) || price < 0){ toast(t('errPrice')); return; }
+  if(wa.length < 8){ toast(t('errWa')); return; }
 
   const btn = $('publishBtn');
   btn.disabled = true;
   try{
-    if(!pos) await getLocation();
+    if(!itemPos) await setItemLocation();
+    if(!itemPos){ toast(t('errLoc')); return; }
+
+    const urls = [];
+    for(const p of photos) urls.push(await uploadPhoto(p.blob));
+
     const row = {
       title,
       description: $('aDesc').value.trim(),
       price_pi: price,
       type: $('aKind').value,
       cat: $('aCat').value,
-      phone,
-      lat: pos ? pos.lat : null,
-      lng: pos ? pos.lng : null
+      phone: wa,
+      location: $('aLocName').value.trim() || null,
+      image_url: urls.length ? JSON.stringify(urls) : null,
+      lat: itemPos.lat,
+      lng: itemPos.lng
     };
     const res = await sb('ads', {
       method: 'POST',
       headers: { 'Prefer': 'return=minimal' },
       body: JSON.stringify(row)
     });
-    if(!res.ok){ const t = await res.text(); throw new Error(res.status + ' ' + t.slice(0, 160)); }
-    ['aTitle','aPrice','aDesc','aPhone'].forEach(i => $(i).value = '');
+    if(!res.ok){ const tx = await res.text(); throw new Error(res.status + ' ' + tx.slice(0, 160)); }
+
+    ['aTitle','aPrice','aDesc','aWa','aLocName'].forEach(i => $(i).value = '');
+    photos.forEach(p => URL.revokeObjectURL(p.url));
+    photos = []; renderPhotos();
+    itemPos = null; updateLocBtn();
     await loadListings();
-    toast('تم نشر الإعلان');
+    toast(t('tPublished'));
     showTab('home');
   }catch(e){
-    toast('تعذر نشر الإعلان: ' + e.message, 15000);
+    toast(t('tPubErr') + e.message, 15000);
   }finally{
     btn.disabled = false;
   }
@@ -461,25 +741,51 @@ function showTab(name){
 
 /* ===== التشغيل ===== */
 document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+$('langBtn').addEventListener('click', toggleLang);
 $('locBtn').addEventListener('click', getLocation);
 $('loginBtn').addEventListener('click', login);
 $('searchBtn').addEventListener('click', async () => { if(!pos) await getLocation(); runSearch(); });
 $('publishBtn').addEventListener('click', publish);
+$('aLocBtn').addEventListener('click', setItemLocation);
+$('photoBtn').addEventListener('click', () => $('aPhotos').click());
+$('aPhotos').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = '';
+  for(const f of files){
+    if(photos.length >= MAX_PHOTOS){ toast(t('photoMax')); break; }
+    try{
+      const blob = await compressImage(f);
+      photos.push({ blob, url: URL.createObjectURL(blob) });
+    }catch(err){ toast(t('photoErr')); }
+  }
+  renderPhotos();
+});
+$('photoPrev').addEventListener('click', e => {
+  const img = e.target.closest('img'); if(!img) return;
+  const i = Number(img.dataset.i);
+  URL.revokeObjectURL(photos[i].url);
+  photos.splice(i, 1);
+  renderPhotos();
+});
 $('sKind').addEventListener('change', () => { fillCats($('sCat'), $('sKind').value, true); runSearch(); });
 ['sCat','sRadius'].forEach(i => $(i).addEventListener('change', runSearch));
 ['q','sMax'].forEach(i => $(i).addEventListener('input', runSearch));
 $('aKind').addEventListener('change', () => fillCats($('aCat'), $('aKind').value, false));
 $('sheetBg').addEventListener('click', e => { if(e.target === $('sheetBg')) closeDetail(); });
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
+$('screen-home').addEventListener('click', e => {
+  const k = e.target.closest('[data-kind]');
+  if(k){ homeKind = k.dataset.kind; homeCat = ''; renderHome(); return; }
+  const c = e.target.closest('[data-cat]');
+  if(c){ homeCat = c.dataset.cat; renderHome(); }
+});
 document.addEventListener('click', e => {
   const it = e.target.closest('.item');
   if(it) openDetail(it.dataset.id);
 });
 
 try{ if(window.Pi) Pi.init({ version: '2.0', sandbox: SANDBOX }); }catch(e){}
-fillCats($('sCat'), '', true);
-fillCats($('aCat'), 'good', false);
-renderAll();
+renderPhotos();
+applyLang();
 loadListings();
 </script>
 </body>
