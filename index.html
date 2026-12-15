@@ -54,7 +54,6 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .item-side{text-align:left;white-space:nowrap}
 .price{font-weight:800;font-size:18px;color:var(--violet)}
 .dist{font-size:13px;color:var(--ok);font-weight:500}
-.demo{font-size:12px;background:var(--paper);border-radius:6px;padding:1px 6px;color:var(--mute);margin-inline-start:6px}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
 
 /* النماذج */
@@ -65,6 +64,7 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;min-height:44px}
 .field textarea{min-height:90px;resize:vertical}
 .btn{background:var(--violet);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:700;cursor:pointer;width:100%;font-size:16px}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn.alt{background:#fff;color:var(--violet);border:1.5px solid var(--violet)}
 .btn.gold{background:var(--saffron);color:var(--ink)}
 .btn + .btn{margin-top:8px}
@@ -210,6 +210,10 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 const SANDBOX = true;          // true = Testnet. غيّرها إلى false عند الانتقال للشبكة الرسمية
 const BACKEND_URL = window.location.origin;   // الخادم على نفس رابط فيرسل
 
+/* قاعدة البيانات (Supabase) */
+const SB_URL = 'https://aelgkvermusvakjhdtvg.supabase.co';
+const SB_KEY = 'sb_publishable_sJI2Yl1LqqLkP2B-qxHwQw_h_AYF_yu';
+
 const CATS = {
   good: ['أجهزة كهربائية','أدوات منزلية','أثاث','ملابس','أخرى'],
   service: ['كهربائي','سباك','نجار','نظافة','أخرى']
@@ -219,14 +223,7 @@ const KIND = { good: 'سلعة', service: 'خدمة' };
 /* ===== الحالة ===== */
 let user = null;
 let pos = null;
-let nextId = 100;
-let listings = [
-  { id:1, kind:'good',    cat:'أجهزة كهربائية', title:'غسالة أوتوماتيك',   price:12, desc:'حالة جيدة، استعمال سنتين.', phone:'', off:[0.010,0.006], demo:true },
-  { id:2, kind:'good',    cat:'أثاث',           title:'كنبة ثلاث مقاعد',     price:8,  desc:'لون رمادي، نظيفة.',          phone:'', off:[-0.020,0.012], demo:true },
-  { id:3, kind:'service', cat:'كهربائي',        title:'كهربائي منازل',       price:2,  desc:'تمديدات وصيانة وإصلاح أعطال.', phone:'', off:[0.004,-0.010], demo:true },
-  { id:4, kind:'service', cat:'سباك',           title:'سباك صيانة وتركيب',   price:2,  desc:'تسريبات، تركيب أحواض وخلاطات.', phone:'', off:[-0.045,0.030], demo:true },
-  { id:5, kind:'service', cat:'نظافة',          title:'عاملة نظافة بالساعة', price:1.5,desc:'تنظيف منازل ومكاتب.',        phone:'', off:[0.090,-0.060], demo:true }
-];
+let listings = [];
 
 /* ===== أدوات ===== */
 const $ = id => document.getElementById(id);
@@ -242,7 +239,7 @@ function haversine(a, b){
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 function distOf(l){
-  if(!pos || l.lat == null) return null;
+  if(!pos || l.lat == null || l.lng == null) return null;
   return haversine(pos, {lat:l.lat, lng:l.lng});
 }
 function fmtDist(km){
@@ -255,6 +252,41 @@ function fillCats(sel, kind, withAll){
     list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
 }
 
+/* ===== قاعدة البيانات ===== */
+function sb(path, opts){
+  opts = opts || {};
+  return fetch(SB_URL + '/rest/v1/' + path, {
+    method: opts.method || 'GET',
+    body: opts.body,
+    headers: Object.assign({ 'apikey': SB_KEY, 'Content-Type': 'application/json' }, opts.headers || {})
+  });
+}
+function fromRow(r){
+  return {
+    id: String(r.id),
+    kind: r.type === 'service' ? 'service' : 'good',
+    cat: r.cat || 'أخرى',
+    title: r.title || '',
+    price: Number(r.price_pi) || 0,
+    desc: r.description || '',
+    phone: r.phone || '',
+    lat: r.lat,
+    lng: r.lng,
+    created: r.created_at || ''
+  };
+}
+async function loadListings(){
+  try{
+    const res = await sb('ads?select=*&order=created_at.desc&limit=200');
+    if(!res.ok) throw new Error('load failed');
+    const rows = await res.json();
+    listings = rows.map(fromRow);
+    renderAll();
+  }catch(e){
+    toast('تعذر تحميل الإعلانات. تأكد من الاتصال بالإنترنت.');
+  }
+}
+
 /* ===== الموقع ===== */
 function getLocation(){
   return new Promise(resolve => {
@@ -262,9 +294,6 @@ function getLocation(){
     navigator.geolocation.getCurrentPosition(
       p => {
         pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-        listings.forEach(l => {
-          if(l.demo && l.lat == null){ l.lat = pos.lat + l.off[0]; l.lng = pos.lng + l.off[1]; }
-        });
         $('locText').textContent = 'تم تحديد موقعك';
         renderAll();
         resolve(pos);
@@ -278,10 +307,10 @@ function getLocation(){
 /* ===== العرض ===== */
 function itemHTML(l){
   const d = distOf(l);
-  return `<button class="item" type="button" data-id="${l.id}">
+  return `<button class="item" type="button" data-id="${esc(l.id)}">
     <div class="badge ${l.kind}">${KIND[l.kind]}</div>
     <div class="item-body">
-      <div class="item-title">${esc(l.title)}${l.demo ? '<span class="demo">تجريبي</span>' : ''}</div>
+      <div class="item-title">${esc(l.title)}</div>
       <div class="item-meta">${esc(l.cat)}</div>
     </div>
     <div class="item-side">
@@ -299,7 +328,7 @@ function sorted(items){
     if(da != null && db != null) return da - db;
     if(da != null) return -1;
     if(db != null) return 1;
-    return b.id - a.id;
+    return (b.created || '').localeCompare(a.created || '');
   });
 }
 function renderHome(){
@@ -337,7 +366,7 @@ function openDetail(id){
     <div class="row"><span class="item-meta">${KIND[l.kind]} · ${esc(l.cat)}</span><span class="price">${esc(l.price)} π</span></div>
     ${d != null ? `<div class="dist">يبعد عنك ${fmtDist(d)}</div>` : ''}
     <p>${esc(l.desc || 'لا يوجد وصف.')}</p>
-    ${l.phone ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="tel:${esc(l.phone)}">اتصل بصاحب الإعلان</a>` : '<div class="hint">هذا إعلان تجريبي بدون رقم تواصل.</div>'}
+    ${l.phone ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="tel:${esc(l.phone)}">اتصل بصاحب الإعلان</a>` : '<div class="hint">لا يوجد رقم تواصل لهذا الإعلان.</div>'}
     <button class="btn" type="button" id="buyBtn" style="margin-top:8px">اشترِ بـ Pi</button>
     <button class="btn alt" type="button" id="closeBtn">إغلاق</button>`;
   $('sheetBg').classList.add('open');
@@ -391,16 +420,36 @@ async function publish(){
   if(title.length < 3){ toast('اكتب عنواناً واضحاً للإعلان'); return; }
   if(isNaN(price) || price < 0){ toast('اكتب السعر بعملة Pi'); return; }
   if(phone.length < 6){ toast('اكتب رقم تواصل صحيحاً'); return; }
-  if(!pos) await getLocation();
-  listings.unshift({
-    id: nextId++, kind: $('aKind').value, cat: $('aCat').value, title, price,
-    desc: $('aDesc').value.trim(), phone,
-    lat: pos ? pos.lat : null, lng: pos ? pos.lng : null
-  });
-  ['aTitle','aPrice','aDesc','aPhone'].forEach(i => $(i).value = '');
-  renderAll();
-  toast('تم نشر الإعلان');
-  showTab('home');
+
+  const btn = $('publishBtn');
+  btn.disabled = true;
+  try{
+    if(!pos) await getLocation();
+    const row = {
+      title,
+      description: $('aDesc').value.trim(),
+      price_pi: price,
+      type: $('aKind').value,
+      cat: $('aCat').value,
+      phone,
+      lat: pos ? pos.lat : null,
+      lng: pos ? pos.lng : null
+    };
+    const res = await sb('ads', {
+      method: 'POST',
+      headers: { 'Prefer': 'return=minimal' },
+      body: JSON.stringify(row)
+    });
+    if(!res.ok) throw new Error('insert failed');
+    ['aTitle','aPrice','aDesc','aPhone'].forEach(i => $(i).value = '');
+    await loadListings();
+    toast('تم نشر الإعلان');
+    showTab('home');
+  }catch(e){
+    toast('تعذر نشر الإعلان. حاول مرة أخرى.');
+  }finally{
+    btn.disabled = false;
+  }
 }
 
 /* ===== التنقل ===== */
@@ -424,13 +473,14 @@ $('sheetBg').addEventListener('click', e => { if(e.target === $('sheetBg')) clos
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDetail(); });
 document.addEventListener('click', e => {
   const it = e.target.closest('.item');
-  if(it) openDetail(Number(it.dataset.id));
+  if(it) openDetail(it.dataset.id);
 });
 
 try{ if(window.Pi) Pi.init({ version: '2.0', sandbox: SANDBOX }); }catch(e){}
 fillCats($('sCat'), '', true);
 fillCats($('aCat'), 'good', false);
 renderAll();
+loadListings();
 </script>
 </body>
 </html>
