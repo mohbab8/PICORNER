@@ -228,9 +228,9 @@ let listings = [];
 /* ===== أدوات ===== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function toast(msg){
+function toast(msg, ms){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
-  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 3200);
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), ms || 3200);
 }
 function haversine(a, b){
   const R = 6371, r = x => x * Math.PI / 180;
@@ -278,12 +278,12 @@ function fromRow(r){
 async function loadListings(){
   try{
     const res = await sb('ads?select=*&order=created_at.desc&limit=200');
-    if(!res.ok) throw new Error('load failed');
+    if(!res.ok){ const t = await res.text(); throw new Error(res.status + ' ' + t.slice(0, 160)); }
     const rows = await res.json();
     listings = rows.map(fromRow);
     renderAll();
   }catch(e){
-    toast('تعذر تحميل الإعلانات. تأكد من الاتصال بالإنترنت.');
+    toast('تعذر تحميل الإعلانات: ' + e.message, 15000);
   }
 }
 
@@ -440,13 +440,13 @@ async function publish(){
       headers: { 'Prefer': 'return=minimal' },
       body: JSON.stringify(row)
     });
-    if(!res.ok) throw new Error('insert failed');
+    if(!res.ok){ const t = await res.text(); throw new Error(res.status + ' ' + t.slice(0, 160)); }
     ['aTitle','aPrice','aDesc','aPhone'].forEach(i => $(i).value = '');
     await loadListings();
     toast('تم نشر الإعلان');
     showTab('home');
   }catch(e){
-    toast('تعذر نشر الإعلان. حاول مرة أخرى.');
+    toast('تعذر نشر الإعلان: ' + e.message, 15000);
   }finally{
     btn.disabled = false;
   }
