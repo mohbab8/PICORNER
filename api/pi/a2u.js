@@ -38,25 +38,48 @@ module.exports = async (req, res) => {
     };
 
     // 1) إنشاء الدفعة
-    const createRes = await fetch(`${PI_API}/payments`, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        payment: {
-          amount: AMOUNT,
-          memo: "Pi Corner test payment",
-          metadata: { type: "a2u-test" },
-          uid: uid,
-        },
-      }),
-    });
-    const payment = await createRes.json();
+    const createPayment = () =>
+      fetch(`${PI_API}/payments`, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({
+          payment: {
+            amount: AMOUNT,
+            memo: "Pi Corner test payment",
+            metadata: { type: "a2u-test" },
+            uid: uid,
+          },
+        }),
+      });
+
+    let createRes = await createPayment();
+    let payment = await createRes.json();
+
+    // إذا كانت هناك دفعة عالقة لنفس المستخدم نلغيها ونعيد المحاولة
+    if (!createRes.ok && payment && payment.error === "ongoing_payment_found") {
+      const stuckId =
+        (payment.payment && payment.payment.identifier) || payment.identifier;
+      if (stuckId) {
+        await fetch(`${PI_API}/payments/${stuckId}/cancel`, {
+          method: "POST",
+          headers,
+        });
+        createRes = await createPayment();
+        payment = await createRes.json();
+      }
+    }
+
     if (!createRes.ok) {
       return res.status(createRes.status).json({ step: "create", payment });
     }
 
     const paymentId = payment.identifier;
-    const recipient = payment.recipient;
+    const recipient = payment.to_address;
+    if (!recipient) {
+      return res
+        .status(500)
+        .json({ step: "recipient", error: "no to_address", payment });
+    }
 
     // 2) بناء المعاملة وتوقيعها
     const server = new StellarSdk.Server(HORIZON);
