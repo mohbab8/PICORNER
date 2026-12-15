@@ -413,7 +413,7 @@ function onIncompletePaymentFound(payment){
 async function login(){
   if(!window.Pi){ toast('افتح التطبيق من متصفح Pi للدخول'); return; }
   try{
-    const auth = await Pi.authenticate(['username','payments'], onIncompletePaymentFound);
+    const auth = await Pi.authenticate(['username','payments','wallet_address'], onIncompletePaymentFound);
     user = auth.user;
     $('loginBtn').textContent = '@' + user.username;
     $('loginBtn').classList.add('on');
