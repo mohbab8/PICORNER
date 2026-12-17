@@ -43,7 +43,7 @@ main{max-width:720px;margin:0 auto;padding:16px}
 
 /* الإعلانات */
 .list{display:flex;flex-direction:column;gap:10px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;cursor:pointer;text-align:right;width:100%}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:12px;cursor:pointer;text-align:start;width:100%}
 .item:hover{border-color:var(--violet)}
 .badge{flex:0 0 auto;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13px}
 .badge.good{background:#EDE8FB;color:var(--violet)}
@@ -51,7 +51,7 @@ main{max-width:720px;margin:0 auto;padding:16px}
 .item-body{flex:1;min-width:0}
 .item-title{font-weight:700;font-size:17px}
 .item-meta{color:var(--mute);font-size:14px;margin-top:2px}
-.item-side{text-align:left;white-space:nowrap}
+.item-side{text-align:end;white-space:nowrap}
 .price{font-weight:800;font-size:18px;color:var(--violet)}
 .dist{font-size:13px;color:var(--ok);font-weight:500}
 .empty{text-align:center;color:var(--mute);padding:36px 12px;background:var(--card);border:1px dashed var(--line);border-radius:14px}
@@ -92,7 +92,7 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 <header class="top">
   <div class="top-row">
     <div class="brand">Pi <b>Corner</b></div>
-    <button class="login" id="loginBtn" type="button">تسجيل الدخول بـ Pi</button>
+    <div style="display:flex;gap:8px"><button class="login" id="langBtn" type="button">EN</button><button class="login" id="loginBtn" type="button">تسجيل الدخول بـ Pi</button></div>
   </div>
   <div class="hero">
     <h1>اشترِ وبِع في منطقتك</h1>
@@ -198,8 +198,12 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
       </div>
       <button class="btn gold" type="button" id="publishBtn">انشر الإعلان</button>
       <div class="hint">سيُحفظ موقعك الحالي مع الإعلان ليظهر للناس القريبين منك.</div>
+      <p class="hint notice"></p>
+      <p class="hint"><span id="postAgree"></span> <a class="termsLink" href="term.html"></a></p>
     </div>
   </section>
+  <div class="panel" style="margin-top:14px"><button class="btn alt" type="button" id="supportBtn"></button></div>
+  <p class="hint" style="text-align:center"><a class="termsLink" href="term.html"></a> | <a id="privacyLink" href="privacy.html"></a></p>
 </main>
 
 <nav>
@@ -226,7 +230,78 @@ const CATS = {
   good: ['أجهزة كهربائية','أدوات منزلية','أثاث','ملابس','أخرى'],
   service: ['كهربائي','سباك','نجار','نظافة','أخرى']
 };
-const KIND = { good: 'سلعة', service: 'خدمة' };
+/* ===== اللغة ===== */
+let lang = 'ar';
+try{ if(localStorage.getItem('pc_lang') === 'en') lang = 'en'; }catch(e){}
+const T = (ar, en) => lang === 'ar' ? ar : en;
+const CAT_EN = {'أجهزة كهربائية':'Electrical appliances','أدوات منزلية':'Household items','أثاث':'Furniture','ملابس':'Clothes','أخرى':'Other','كهربائي':'Electrician','سباك':'Plumber','نجار':'Carpenter','نظافة':'Cleaning'};
+const catName = c => T(c, CAT_EN[c] || c);   // تُحفظ الفئة في قاعدة البيانات بالعربية
+const kindName = k => k === 'service' ? T('خدمة','Service') : T('سلعة','Item');
+
+// [العنصر, عربي, إنجليزي]
+const TEXTS = [
+  ['.hero h1','اشترِ وبِع في منطقتك','Buy and sell near you'],
+  ['#locBtn','تحديد موقعي','Set my location'],
+  ['#a2uBtn','استلم 0.1 Test-Pi','Receive 0.1 Test-Pi'],
+  ['#a2uStatus','زر اختبار مؤقت لمعاملات التطبيق للمستخدم.','Temporary test button for app-to-user payments.'],
+  ['label[for=q]','ابحث عن','Search for'],
+  ['label[for=sKind]','النوع','Type'],
+  ['label[for=sCat]','الفئة','Category'],
+  ['label[for=sRadius]','المسافة','Distance'],
+  ['label[for=sMax]','أعلى سعر (Pi)','Max price (Pi)'],
+  ['#sKind option[value=""]','الكل','All'],
+  ['#sKind option[value=good]','سلع','Items'],
+  ['#sKind option[value=service]','خدمات','Services'],
+  ['#sRadius option[value="0"]','أي مسافة','Any distance'],
+  ['#sRadius option[value="1"]','حتى 1 كم','Up to 1 km'],
+  ['#sRadius option[value="5"]','حتى 5 كم','Up to 5 km'],
+  ['#sRadius option[value="10"]','حتى 10 كم','Up to 10 km'],
+  ['#sRadius option[value="25"]','حتى 25 كم','Up to 25 km'],
+  ['#sRadius option[value="50"]','حتى 50 كم','Up to 50 km'],
+  ['#sRadius option[value="100"]','حتى 100 كم','Up to 100 km'],
+  ['#searchBtn','بحث بالموقع','Search by location'],
+  ['#screen-search .hint','يعتمد البحث على موقعك الحالي. إذا لم تسمح بالموقع تُعرض كل النتائج بدون ترتيب بالمسافة.','Search uses your current location. Without it, all results are shown without distance sorting.'],
+  ['label[for=aKind]','النوع','Type'],
+  ['#aKind option[value=good]','سلعة للبيع','Item for sale'],
+  ['#aKind option[value=service]','خدمة','Service'],
+  ['label[for=aCat]','الفئة','Category'],
+  ['label[for=aTitle]','عنوان الإعلان','Listing title'],
+  ['label[for=aPrice]','السعر بعملة Pi','Price in Pi'],
+  ['label[for=aDesc]','الوصف','Description'],
+  ['label[for=aPhone]','رقم التواصل','Contact number'],
+  ['#publishBtn','انشر الإعلان','Publish listing'],
+  ['#screen-add .hint','سيُحفظ موقعك الحالي مع الإعلان ليظهر للناس القريبين منك.','Your current location is saved with the listing so nearby people can find it.'],
+  ['.notice','الدفع مباشرةً بين الطرفين بعد الاتفاق، وPi Corner غير مسؤول عن المعاملة. عاين قبل أن تدفع.','Payment is made directly between the two parties once they agree. Pi Corner is not responsible for the deal. Check before you pay.'],
+  ['#postAgree','بنشرك الإعلان فأنت توافق على الشروط.','By posting you agree to the Terms.'],
+  ['.termsLink','الشروط','Terms'],
+  ['#privacyLink','الخصوصية','Privacy'],
+  ['#supportBtn','ادعم التطبيق (0.01 Test-Pi)','Support the app (0.01 Test-Pi)'],
+  ['nav [data-tab=home]','قريب مني','Near me'],
+  ['nav [data-tab=search]','بحث','Search'],
+  ['nav [data-tab=add]','أضف إعلان','Add listing']
+];
+const PLACEHOLDERS = [
+  ['#q','مثال: غسالة، سباك، كنبة','e.g. washer, plumber, sofa'],
+  ['#sMax','بدون حد','No limit'],
+  ['#aTitle','مثال: ثلاجة بحالة جيدة','e.g. Fridge in good condition'],
+  ['#aDesc','اكتب التفاصيل: الحالة، المنطقة، أوقات التواصل','Details: condition, area, contact hours'],
+  ['#aPhone','مع رمز الدولة','With country code']
+];
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  TEXTS.forEach(([q, a, e]) => document.querySelectorAll(q).forEach(el => el.textContent = T(a, e)));
+  PLACEHOLDERS.forEach(([q, a, e]) => document.querySelector(q).placeholder = T(a, e));
+  $('langBtn').textContent = T('EN','عربي');
+  $('loginBtn').textContent = user ? '@' + user.username : T('تسجيل الدخول بـ Pi','Sign in with Pi');
+  $('locText').textContent = pos ? T('تم تحديد موقعك','Location set') : T('الموقع غير مفعّل','Location is off');
+  $('heroCount').textContent = T('فعّل موقعك لترى الإعلانات القريبة','Turn on location to see nearby listings');
+  const sc = $('sCat').value, ac = $('aCat').value;
+  fillCats($('sCat'), $('sKind').value, true);
+  fillCats($('aCat'), $('aKind').value, false);
+  $('sCat').value = sc; if(ac) $('aCat').value = ac;
+  renderAll();
+}
 
 /* ===== الحالة ===== */
 let user = null;
@@ -252,12 +327,12 @@ function distOf(l){
 }
 function fmtDist(km){
   if(km == null) return '';
-  return km < 1 ? Math.round(km * 1000) + ' م' : km.toFixed(1) + ' كم';
+  return km < 1 ? Math.round(km * 1000) + T(' م',' m') : km.toFixed(1) + T(' كم',' km');
 }
 function fillCats(sel, kind, withAll){
   const list = kind ? CATS[kind] : [...new Set([...CATS.good, ...CATS.service])];
-  sel.innerHTML = (withAll ? '<option value="">كل الفئات</option>' : '') +
-    list.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('');
+  sel.innerHTML = (withAll ? `<option value="">${T('كل الفئات','All categories')}</option>` : '') +
+    list.map(c => `<option value="${esc(c)}">${esc(catName(c))}</option>`).join('');
 }
 
 /* ===== قاعدة البيانات ===== */
@@ -291,22 +366,22 @@ async function loadListings(){
     listings = rows.map(fromRow);
     renderAll();
   }catch(e){
-    toast('تعذر تحميل الإعلانات. تأكد من الاتصال بالإنترنت.');
+    toast(T('تعذر تحميل الإعلانات. تأكد من الاتصال بالإنترنت.','Could not load listings. Check your connection.'));
   }
 }
 
 /* ===== الموقع ===== */
 function getLocation(){
   return new Promise(resolve => {
-    if(!navigator.geolocation){ toast('جهازك لا يدعم تحديد الموقع'); return resolve(null); }
+    if(!navigator.geolocation){ toast(T('جهازك لا يدعم تحديد الموقع','Your device does not support location')); return resolve(null); }
     navigator.geolocation.getCurrentPosition(
       p => {
         pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-        $('locText').textContent = 'تم تحديد موقعك';
+        $('locText').textContent = T('تم تحديد موقعك','Location set');
         renderAll();
         resolve(pos);
       },
-      () => { toast('لم نتمكن من الوصول لموقعك. اسمح بالموقع من إعدادات المتصفح.'); resolve(null); },
+      () => { toast(T('لم نتمكن من الوصول لموقعك. اسمح بالموقع من إعدادات المتصفح.','Could not get your location. Allow it in browser settings.')); resolve(null); },
       { enableHighAccuracy:true, timeout:12000, maximumAge:60000 }
     );
   });
@@ -316,10 +391,10 @@ function getLocation(){
 function itemHTML(l){
   const d = distOf(l);
   return `<button class="item" type="button" data-id="${esc(l.id)}">
-    <div class="badge ${l.kind}">${KIND[l.kind]}</div>
+    <div class="badge ${l.kind}">${kindName(l.kind)}</div>
     <div class="item-body">
       <div class="item-title">${esc(l.title)}</div>
-      <div class="item-meta">${esc(l.cat)}</div>
+      <div class="item-meta">${esc(catName(l.cat))}</div>
     </div>
     <div class="item-side">
       <div class="price">${esc(l.price)} π</div>
@@ -340,11 +415,11 @@ function sorted(items){
   });
 }
 function renderHome(){
-  renderInto($('homeList'), sorted(listings), 'لا توجد إعلانات بعد. كن أول من ينشر.');
-  $('homeTitle').textContent = pos ? 'الأقرب إليك' : 'أحدث الإعلانات';
+  renderInto($('homeList'), sorted(listings), T('لا توجد إعلانات بعد. كن أول من ينشر.','No listings yet. Be the first to post.'));
+  $('homeTitle').textContent = pos ? T('الأقرب إليك','Closest to you') : T('أحدث الإعلانات','Latest listings');
   if(pos){
     const n = listings.filter(l => { const d = distOf(l); return d != null && d <= 5; }).length;
-    $('heroCount').textContent = n + ' إعلان ضمن 5 كم منك';
+    $('heroCount').textContent = n + T(' إعلان ضمن 5 كم منك',' listings within 5 km of you');
   }
 }
 function runSearch(){
@@ -360,8 +435,8 @@ function runSearch(){
     if(radius && pos){ const d = distOf(l); if(d == null || d > radius) return false; }
     return true;
   });
-  renderInto($('searchList'), sorted(res), 'لا توجد نتائج. جرّب مسافة أكبر أو غيّر الفئة.');
-  $('searchTitle').textContent = res.length + ' نتيجة';
+  renderInto($('searchList'), sorted(res), T('لا توجد نتائج. جرّب مسافة أكبر أو غيّر الفئة.','No results. Try a larger distance or another category.'));
+  $('searchTitle').textContent = res.length + T(' نتيجة',' results');
 }
 function renderAll(){ renderHome(); runSearch(); }
 
@@ -371,65 +446,64 @@ function openDetail(id){
   const d = distOf(l);
   $('sheet').innerHTML = `
     <h2 id="dTitle">${esc(l.title)}</h2>
-    <div class="row"><span class="item-meta">${KIND[l.kind]} · ${esc(l.cat)}</span><span class="price">${esc(l.price)} π</span></div>
-    ${d != null ? `<div class="dist">يبعد عنك ${fmtDist(d)}</div>` : ''}
-    <p>${esc(l.desc || 'لا يوجد وصف.')}</p>
-    ${l.phone ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="tel:${esc(l.phone)}">اتصل بصاحب الإعلان</a>` : '<div class="hint">لا يوجد رقم تواصل لهذا الإعلان.</div>'}
-    <button class="btn" type="button" id="buyBtn" style="margin-top:8px">اشترِ بـ Pi</button>
-    <button class="btn alt" type="button" id="closeBtn">إغلاق</button>`;
+    <div class="row"><span class="item-meta">${kindName(l.kind)} · ${esc(catName(l.cat))}</span><span class="price">${esc(l.price)} π</span></div>
+    ${d != null ? `<div class="dist">${T('يبعد عنك','Distance:')} ${fmtDist(d)}</div>` : ''}
+    <p>${esc(l.desc || T('لا يوجد وصف.','No description.'))}</p>
+    <div class="hint">${esc(TEXTS.find(x => x[0] === '.notice')[lang === 'ar' ? 1 : 2])}</div>
+    ${l.phone ? `<a class="btn alt" style="display:block;text-align:center;text-decoration:none;margin-top:8px" href="tel:${esc(l.phone)}">${T('اتصال','Call')}</a>
+    <a class="btn gold" style="display:block;text-align:center;text-decoration:none;margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/${esc(l.phone.replace(/\D/g,'').replace(/^00/,''))}">${T('واتساب','WhatsApp')}</a>` : `<div class="hint">${T('لا يوجد رقم تواصل لهذا الإعلان.','No contact number for this listing.')}</div>`}
+    <button class="btn alt" type="button" id="closeBtn" style="margin-top:8px">${T('إغلاق','Close')}</button>`;
   $('sheetBg').classList.add('open');
   $('closeBtn').onclick = closeDetail;
-  $('buyBtn').onclick = () => buy(l);
 }
 function closeDetail(){ $('sheetBg').classList.remove('open'); }
 
-async function buy(l){
-  if(!window.Pi){ toast('افتح التطبيق من متصفح Pi'); return; }
+async function support(){
+  if(!window.Pi){ toast(T('افتح التطبيق من متصفح Pi','Open the app in Pi Browser')); return; }
   if(!user){ await login(); if(!user) return; }
-  if(!BACKEND_URL){
-    toast('الدفع سيُفعّل بعد ربط الخادم. هذه نسخة تجريبية.');
-    return;
-  }
   const post = (path, body) => fetch(BACKEND_URL + path, {
     method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)
   });
   try{
     Pi.createPayment(
-      { amount: Number(l.price), memo: 'Pi Corner: ' + l.title, metadata: { listingId: l.id } },
+      { amount: 0.01, memo: 'Pi Corner: support (test)', metadata: { type: 'support' } },
       {
         onReadyForServerApproval: paymentId => post('/api/pi/approve', { paymentId }),
         onReadyForServerCompletion: (paymentId, txid) => post('/api/pi/complete', { paymentId, txid }),
-        onCancel: () => toast('تم إلغاء الدفع'),
-        onError: () => toast('حدث خطأ في الدفع، حاول مرة أخرى')
+        onCancel: () => toast(T('تم إلغاء الدفع','Payment cancelled')),
+        onError: () => toast(T('حدث خطأ في الدفع، حاول مرة أخرى','Payment error, please try again'))
       }
     );
-  }catch(e){ toast('تعذر بدء الدفع'); }
+  }catch(e){ toast(T('تعذر بدء الدفع','Could not start the payment')); }
 }
 
 /* ===== تسجيل الدخول ===== */
 function onIncompletePaymentFound(payment){
-  // يُرسل لاحقاً للخادم لإكمال أي دفعة معلّقة
+  // إكمال أي دفعة معلّقة
+  const paymentId = payment && payment.identifier;
+  const txid = payment && payment.transaction && payment.transaction.txid;
+  if(paymentId && txid) fetch(BACKEND_URL + '/api/pi/complete', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ paymentId, txid }) }).catch(() => {});
 }
 async function login(){
-  if(!window.Pi){ toast('افتح التطبيق من متصفح Pi للدخول'); return; }
+  if(!window.Pi){ toast(T('افتح التطبيق من متصفح Pi للدخول','Open the app in Pi Browser to sign in')); return; }
   try{
     const auth = await Pi.authenticate(['username','payments','wallet_address'], onIncompletePaymentFound);
     user = auth.user;
     $('loginBtn').textContent = '@' + user.username;
     $('loginBtn').classList.add('on');
-  }catch(e){ toast('تعذر تسجيل الدخول'); }
+  }catch(e){ toast(T('تعذر تسجيل الدخول','Sign-in failed')); }
 }
 
 /* ===== مؤقت: اختبار A2U (احذف هذا الجزء بعد قبول الطلب) ===== */
 async function testA2U(){
   const st = $('a2uStatus'), btn = $('a2uBtn');
-  if(!window.Pi){ st.textContent = 'افتح التطبيق من متصفح Pi'; return; }
+  if(!window.Pi){ st.textContent = T('افتح التطبيق من متصفح Pi','Open the app in Pi Browser'); return; }
   btn.disabled = true;
   try{
-    if(!user){ st.textContent = 'جاري تسجيل الدخول...'; await login(); }
-    if(!user){ st.textContent = 'لم يتم تسجيل الدخول'; return; }
+    if(!user){ st.textContent = T('جاري تسجيل الدخول...','Signing in...'); await login(); }
+    if(!user){ st.textContent = T('لم يتم تسجيل الدخول','Not signed in'); return; }
 
-    st.textContent = 'جاري إرسال الدفعة...';
+    st.textContent = T('جاري إرسال الدفعة...','Sending payment...');
     // نجرب أكثر من مسار حتى نجد المسار الصحيح للملف على فيرسل
     const paths = ['/api/pi/a2u', '/api/a2u', '/a2u'];
     let data = null, lastStatus = 0;
@@ -441,13 +515,13 @@ async function testA2U(){
       });
       lastStatus = r.status;
       if(r.status === 404) continue;
-      data = await r.json().catch(() => ({ error: 'رد غير مفهوم من الخادم' }));
+      data = await r.json().catch(() => ({ error: T('رد غير مفهوم من الخادم','Unreadable server response') }));
       break;
     }
-    if(!data){ st.textContent = 'لم أجد ملف a2u على الخادم (404). راجع مكان الملف.'; return; }
+    if(!data){ st.textContent = T('لم أجد ملف a2u على الخادم (404). راجع مكان الملف.','a2u file not found on the server (404).'); return; }
     st.textContent = data.success
-      ? 'تم الإرسال بنجاح ✅'
-      : 'فشل (' + lastStatus + '): ' + JSON.stringify(data);
+      ? T('تم الإرسال بنجاح ✅','Sent successfully ✅')
+      : T('فشل (','Failed (') + lastStatus + '): ' + JSON.stringify(data);
   }catch(e){
     st.textContent = 'خطأ: ' + e.message;
   }finally{
@@ -460,9 +534,9 @@ async function publish(){
   const title = $('aTitle').value.trim();
   const price = parseFloat($('aPrice').value);
   const phone = $('aPhone').value.trim();
-  if(title.length < 3){ toast('اكتب عنواناً واضحاً للإعلان'); return; }
-  if(isNaN(price) || price < 0){ toast('اكتب السعر بعملة Pi'); return; }
-  if(phone.length < 6){ toast('اكتب رقم تواصل صحيحاً'); return; }
+  if(title.length < 3){ toast(T('اكتب عنواناً واضحاً للإعلان','Write a clear title')); return; }
+  if(isNaN(price) || price < 0){ toast(T('اكتب السعر بعملة Pi','Enter the price in Pi')); return; }
+  if(phone.length < 6){ toast(T('اكتب رقم تواصل صحيحاً','Enter a valid contact number')); return; }
 
   const btn = $('publishBtn');
   btn.disabled = true;
@@ -486,10 +560,10 @@ async function publish(){
     if(!res.ok) throw new Error('insert failed');
     ['aTitle','aPrice','aDesc','aPhone'].forEach(i => $(i).value = '');
     await loadListings();
-    toast('تم نشر الإعلان');
+    toast(T('تم نشر الإعلان','Listing published'));
     showTab('home');
   }catch(e){
-    toast('تعذر نشر الإعلان. حاول مرة أخرى.');
+    toast(T('تعذر نشر الإعلان. حاول مرة أخرى.','Could not publish. Please try again.'));
   }finally{
     btn.disabled = false;
   }
@@ -507,6 +581,12 @@ document.querySelectorAll('nav button').forEach(b => b.addEventListener('click',
 $('locBtn').addEventListener('click', getLocation);
 $('loginBtn').addEventListener('click', login);
 $('a2uBtn').addEventListener('click', testA2U);   // مؤقت
+$('supportBtn').addEventListener('click', support);
+$('langBtn').addEventListener('click', () => {
+  lang = lang === 'ar' ? 'en' : 'ar';
+  try{ localStorage.setItem('pc_lang', lang); }catch(e){}
+  applyLang();
+});
 $('searchBtn').addEventListener('click', async () => { if(!pos) await getLocation(); runSearch(); });
 $('publishBtn').addEventListener('click', publish);
 $('sKind').addEventListener('change', () => { fillCats($('sCat'), $('sKind').value, true); runSearch(); });
@@ -523,7 +603,7 @@ document.addEventListener('click', e => {
 try{ if(window.Pi) Pi.init({ version: '2.0', sandbox: SANDBOX }); }catch(e){}
 fillCats($('sCat'), '', true);
 fillCats($('aCat'), 'good', false);
-renderAll();
+applyLang();
 loadListings();
 </script>
 </body>
