@@ -96,6 +96,7 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
   </div>
   <div class="hero">
     <h1>اشترِ وبِع في منطقتك</h1>
+    <p id="heroSlogan" style="color:var(--saffron);font-weight:800;font-size:18px;line-height:1.5"></p>
     <p id="heroCount">فعّل موقعك لترى الإعلانات القريبة</p>
   </div>
   <div class="rings" aria-hidden="true"></div>
@@ -118,6 +119,13 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 
     <div class="section-title" id="homeTitle">أحدث الإعلانات</div>
     <div class="list" id="homeList"></div>
+  </section>
+
+  <!-- الخدمات -->
+  <section class="screen" id="screen-svc">
+    <div class="field" style="margin-bottom:10px"><select id="svcCat" style="min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;background:#fff"></select></div>
+    <div class="list" id="svcList"></div>
+    <button class="btn gold" type="button" id="regSvcBtn" style="margin-top:14px"></button>
   </section>
 
   <!-- البحث -->
@@ -208,6 +216,7 @@ nav button.active{color:var(--violet);border-top-color:var(--violet);font-weight
 
 <nav>
   <button type="button" data-tab="home" class="active">قريب مني</button>
+  <button type="button" data-tab="svc">الخدمات</button>
   <button type="button" data-tab="search">بحث</button>
   <button type="button" data-tab="add">أضف إعلان</button>
 </nav>
@@ -228,19 +237,20 @@ const SB_KEY = 'sb_publishable_sJI2Yl1LqqLkP2B-qxHwQw_h_AYF_yu';
 
 const CATS = {
   good: ['أجهزة كهربائية','أدوات منزلية','أثاث','ملابس','أخرى'],
-  service: ['كهربائي','سباك','نجار','نظافة','أخرى']
+  service: ['كهربائي','سباك','نجار','نظافة','دهان','تكييف وتبريد','صيانة أجهزة','بلاط وسيراميك','جبس وديكور','حدادة وألمنيوم','بناء وتشطيب','حدائق','مكافحة حشرات','نقل أثاث','طاقة شمسية','كاميرات ودش','شبكات وإنترنت','غسيل وكي','طبخ ومناسبات','أخرى']
 };
 /* ===== اللغة ===== */
 let lang = 'ar';
 try{ if(localStorage.getItem('pc_lang') === 'en') lang = 'en'; }catch(e){}
 const T = (ar, en) => lang === 'ar' ? ar : en;
-const CAT_EN = {'أجهزة كهربائية':'Electrical appliances','أدوات منزلية':'Household items','أثاث':'Furniture','ملابس':'Clothes','أخرى':'Other','كهربائي':'Electrician','سباك':'Plumber','نجار':'Carpenter','نظافة':'Cleaning'};
+const CAT_EN = {'أجهزة كهربائية':'Electrical appliances','أدوات منزلية':'Household items','أثاث':'Furniture','ملابس':'Clothes','أخرى':'Other','كهربائي':'Electrician','سباك':'Plumber','نجار':'Carpenter','نظافة':'Cleaning','دهان':'Painting','تكييف وتبريد':'AC & cooling','صيانة أجهزة':'Appliance repair','بلاط وسيراميك':'Tiling','جبس وديكور':'Gypsum & decor','حدادة وألمنيوم':'Metal & aluminum','بناء وتشطيب':'Building & finishing','حدائق':'Gardening','مكافحة حشرات':'Pest control','نقل أثاث':'Furniture moving','طاقة شمسية':'Solar energy','كاميرات ودش':'CCTV & satellite','شبكات وإنترنت':'Networks & internet','غسيل وكي':'Laundry & ironing','طبخ ومناسبات':'Cooking & catering'};
 const catName = c => T(c, CAT_EN[c] || c);   // تُحفظ الفئة في قاعدة البيانات بالعربية
 const kindName = k => k === 'service' ? T('خدمة','Service') : T('سلعة','Item');
 
 // [العنصر, عربي, إنجليزي]
 const TEXTS = [
   ['.hero h1','اشترِ وبِع في منطقتك','Buy and sell near you'],
+  ['#heroSlogan','كل خدمة يحتاجها بيتك… تجدها أقرب إليك! 🏠','Every service your home needs… right around the corner! 🏠'],
   ['#locBtn','تحديد موقعي','Set my location'],
   ['#a2uBtn','استلم 0.1 Test-Pi','Receive 0.1 Test-Pi'],
   ['#a2uStatus','زر اختبار مؤقت لمعاملات التطبيق للمستخدم.','Temporary test button for app-to-user payments.'],
@@ -276,6 +286,8 @@ const TEXTS = [
   ['.termsLink','الشروط','Terms'],
   ['#privacyLink','الخصوصية','Privacy'],
   ['#supportBtn','ادعم التطبيق (0.01 Test-Pi)','Support the app (0.01 Test-Pi)'],
+  ['nav [data-tab=svc]','الخدمات','Services'],
+  ['#regSvcBtn','سجّل خدمتك','Register your service'],
   ['nav [data-tab=home]','قريب مني','Near me'],
   ['nav [data-tab=search]','بحث','Search'],
   ['nav [data-tab=add]','أضف إعلان','Add listing']
@@ -299,6 +311,7 @@ function applyLang(){
   const sc = $('sCat').value, ac = $('aCat').value;
   fillCats($('sCat'), $('sKind').value, true);
   fillCats($('aCat'), $('aKind').value, false);
+  fillSvcCats();
   $('sCat').value = sc; if(ac) $('aCat').value = ac;
   renderAll();
 }
@@ -438,7 +451,17 @@ function runSearch(){
   renderInto($('searchList'), sorted(res), T('لا توجد نتائج. جرّب مسافة أكبر أو غيّر الفئة.','No results. Try a larger distance or another category.'));
   $('searchTitle').textContent = res.length + T(' نتيجة',' results');
 }
-function renderAll(){ renderHome(); runSearch(); }
+function fillSvcCats(){
+  const keep = $('svcCat').value;
+  fillCats($('svcCat'), 'service', true);
+  $('svcCat').value = keep;
+}
+function renderSvc(){
+  const cat = $('svcCat').value;
+  const items = listings.filter(l => l.kind === 'service' && (!cat || l.cat === cat));
+  renderInto($('svcList'), sorted(items), T('لا توجد خدمات بعد. سجّل خدمتك.','No services yet. Register yours.'));
+}
+function renderAll(){ renderHome(); runSearch(); renderSvc(); }
 
 /* ===== التفاصيل والشراء ===== */
 function openDetail(id){
@@ -582,6 +605,8 @@ $('locBtn').addEventListener('click', getLocation);
 $('loginBtn').addEventListener('click', login);
 $('a2uBtn').addEventListener('click', testA2U);   // مؤقت
 $('supportBtn').addEventListener('click', support);
+$('svcCat').addEventListener('change', renderSvc);
+$('regSvcBtn').addEventListener('click', () => { $('aKind').value = 'service'; fillCats($('aCat'), 'service', false); showTab('add'); });
 $('langBtn').addEventListener('click', () => {
   lang = lang === 'ar' ? 'en' : 'ar';
   try{ localStorage.setItem('pc_lang', lang); }catch(e){}
